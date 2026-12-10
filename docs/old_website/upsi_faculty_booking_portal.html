@@ -688,6 +688,13 @@
                 <div class="p-3 bg-slate-50 border border-slate-200 rounded text-[11px] text-slate-500 font-mono-code">
                     Rule 7 State: <span id="modalLockState" class="font-semibold text-slate-800"></span>
                 </div>
+                <div class="p-3 bg-white border border-slate-200 rounded flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] font-semibold text-slate-700 uppercase tracking-wide">Verification QR Code (CR-002)</p>
+                        <p id="modalQrCaption" class="text-[11px] text-slate-500 font-mono-code mt-0.5"></p>
+                    </div>
+                    <img id="modalQrImage" src="" alt="Requisition Slip QR Code" class="w-20 h-20 border border-slate-200 rounded bg-white p-1" />
+                </div>
             </div>
 
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
@@ -1394,6 +1401,11 @@
                 rec.status === 'Pending'
                     ? 'UNLOCKED (Pending Admin Approval — Editable by Requester)'
                     : `PERMANENTLY LOCKED (Rule 7 — Decision Finalised as ${rec.status})`;
+
+            const qrPayload = `#BK-${rec.id}|${rec.facilityName}|${rec.status}`;
+            document.getElementById('modalQrCaption').textContent = qrPayload;
+            document.getElementById('modalQrImage').src =
+                `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(qrPayload)}`;
 
             document.getElementById('recordModal').classList.remove('hidden');
         }
