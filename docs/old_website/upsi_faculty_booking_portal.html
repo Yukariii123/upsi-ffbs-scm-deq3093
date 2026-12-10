@@ -434,7 +434,7 @@
 
                                 <!-- Search & Status Filter Bar -->
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <input type="text" id="userSearchInput" oninput="renderUserTable()"
+                                    <input type="text" id="userSearchInput" oninput="debouncedRenderUserTable()"
                                         placeholder="Search faculty, room, purpose..."
                                         class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 w-48">
                                     <select id="userStatusFilter" onchange="renderUserTable()"
@@ -514,7 +514,7 @@
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2">
-                                <input type="text" id="adminSearchInput" oninput="renderAdminTable()"
+                                <input type="text" id="adminSearchInput" oninput="debouncedRenderAdminTable()"
                                     placeholder="Search requester, faculty, room..."
                                     class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 w-52">
                                 <select id="adminFacultyFilter" onchange="renderAdminTable()"
@@ -1226,6 +1226,17 @@
             refreshViews();
             showToast(`Pending booking #BK-${id} deleted (FR3).`, 'neutral');
         }
+
+        function debounce(fn, delay = 250) {
+            let timer;
+            return (...args) => {
+                clearTimeout(timer);
+                timer = setTimeout(() => fn(...args), delay);
+            };
+        }
+
+        const debouncedRenderUserTable = debounce(renderUserTable, 250);
+        const debouncedRenderAdminTable = debounce(renderAdminTable, 250);
 
         function renderUserTable() {
             const tbody = document.getElementById('userRecordsTbody');
