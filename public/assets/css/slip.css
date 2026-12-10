@@ -1,0 +1,38 @@
+.slip-page { width: min(100%, 880px); margin: 34px auto; padding-inline: 16px; }
+.slip-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.slip { padding: 27px; border: 1px solid var(--border); border-radius: 14px; background: white; }
+.slip-header, .slip-title { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.slip-header { padding-bottom: 14px; border-bottom: 2px solid var(--navy); }
+.slip-header strong { font-size: 16px; }
+.slip-header p, .slip-title p { margin-top: 3px; color: var(--muted); font-size: 11px; }
+.slip-ref { margin-left: auto; border: 1px solid var(--navy); padding: 6px 9px; font-family: var(--mono); }
+.slip-ref span { display: block; color: var(--muted); font-size: 10px; }
+.slip-title { justify-content: space-between; padding: 14px 0; }
+.slip-title h1 { font-size: 20px; letter-spacing: -.045em; }
+.slip-section { margin-block: 0 12px; border: 1px solid var(--border); }
+.slip-section h2 { padding: 7px 10px; background: var(--navy); color: #fff; font-size: 12px; }
+.slip-details, .slip-signatures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--border); }
+.slip-details div, .slip-signatures div { padding: 9px 10px; background: #fff; font-size: 12px; overflow-wrap: anywhere; }
+.slip-details dt { margin-bottom: 4px; color: var(--muted); font-size: 11px; }
+.slip-details dd { margin: 0; font-weight: 700; }
+.slip-purpose { padding: 10px; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.slip-signatures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.slip-signatures span { display: block; margin-top: 32px; padding-top: 4px; border-top: 1px dashed var(--muted); font-size: 10px; }
+.slip-terms { padding: 10px; border: 1px solid var(--border); background: #f8fafc; font-size: 11px; }
+.slip-terms h2 { font-size: 11px; }
+.slip-terms ol { margin: 5px 0 0; padding-left: 16px; line-height: 1.55; }
+.slip-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; margin-top: 14px; font: 10px var(--mono); color: var(--muted); }
+
+@media (max-width: 480px) {
+    .slip { padding: 14px; }
+    .slip-ref { margin-left: 0; }
+    .slip-details { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+    @page { size: A4; margin: 10mm; }
+    body { min-height: 0; display: block; background: #fff; }
+    .slip-page { width: 100%; margin: 0; padding: 0; }
+    .slip { border-radius: 0; padding: 15px; print-color-adjust: exact; }
+    .slip-section, .slip-terms { break-inside: avoid; }
+    .slip-actions, .feedback { display: none; }
+}

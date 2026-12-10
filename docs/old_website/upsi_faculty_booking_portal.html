@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSI Faculty Facility Booking System (FFBS) — Academic Resource Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-mono-code {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+
+            body {
+                background-color: #ffffff;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-slate-900 selection:text-white">
+
+    <!-- Top UPSI Institutional Header Bar -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 no-print">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div
+                    class="w-10 h-9 bg-amber-500 text-slate-950 flex items-center justify-center rounded font-bold text-xs tracking-wider font-mono-code shrink-0">
+                    UPSI
+                </div>
+                <div class="border-l border-slate-700 pl-4">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="font-semibold text-sm tracking-tight text-white">Faculty Facility Booking System
+                            (FFBS)</span>
+                        <span
+                            class="hidden md:inline-block text-[10px] font-mono-code uppercase px-2 py-0.5 bg-slate-800 text-amber-400 border border-slate-700 rounded">
+                            DES3083 • Group 5 (RAD)
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Universiti Pendidikan Sultan Idris • Kampus Sultan Azlan Shah
+                        &amp; Kampus Sultan Abdul Jalil Shah</p>
+                </div>
+            </div>
+
+            <!-- Right Session Bar (FR1) -->
+            <div id="topSessionBar" class="hidden items-center space-x-5">
+                <div class="hidden md:flex items-center space-x-6 text-xs text-slate-300 mr-2">
+                    <div>
+                        <span class="text-slate-500 block text-[10px] font-mono-code uppercase">Academic Session</span>
+                        <span class="font-medium text-slate-200">Semester 1, Sesi 2026/2027</span>
+                    </div>
+                    <div class="h-6 w-px bg-slate-800"></div>
+                    <div class="text-right">
+                        <span id="headerUserName" class="font-semibold text-white block leading-tight"></span>
+                        <span id="headerUserMeta" class="text-[11px] text-amber-400 font-mono-code uppercase"></span>
+                    </div>
+                </div>
+                <button onclick="logout()" type="button"
+                    class="inline-flex items-center px-3.5 py-1.5 border border-slate-700 text-xs font-medium rounded text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white transition-colors">
+                    Log Out
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- VIEW 1: AUTHENTICATION PORTAL (FR1 & Business Rule 1) -->
+    <section id="authView" class="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 no-print">
+        <div
+            class="max-w-4xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 bg-white border border-slate-200 rounded-lg shadow-xs overflow-hidden">
+
+            <!-- Left UPSI Faculty Briefing Panel -->
+            <div class="lg:col-span-6 bg-slate-900 text-white p-8 flex flex-col justify-between">
+                <div>
+                    <div
+                        class="inline-block text-[11px] font-mono-code uppercase tracking-wider px-2.5 py-1 bg-slate-800 text-amber-400 border border-slate-700 rounded mb-6">
+                        Universiti Pendidikan Sultan Idris
+                    </div>
+                    <h1 class="text-2xl font-bold tracking-tight text-white leading-snug">
+                        Centralised Faculty Facility &amp; Laboratory Booking Portal
+                    </h1>
+                    <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                        Integrated facility requisition system supporting academic laboratories, studios, and meeting
+                        rooms across UPSI faculties (FSKIK, FSMT, FPM, FBK, FPE, and FSK).
+                    </p>
+
+                    <div class="mt-8 space-y-3.5 border-t border-slate-800 pt-6 text-xs">
+                        <div class="flex items-start space-x-3">
+                            <span class="font-mono-code text-amber-400 font-semibold">FR1</span>
+                            <div>
+                                <p class="font-semibold text-slate-200">Authorised UPSI Account Access (Rule 1)</p>
+                                <p class="text-slate-400 text-[11px] mt-0.5">Supports strictly two system roles: Faculty
+                                    User and Administrator.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="font-mono-code text-amber-400 font-semibold">FR2–4</span>
+                            <div>
+                                <p class="font-semibold text-slate-200">Pending Booking Requisitions (Rules 2, 3 &amp;
+                                    5)</p>
+                                <p class="text-slate-400 text-[11px] mt-0.5">Faculty users may submit, update, or delete
+                                    their own Pending booking records.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="font-mono-code text-amber-400 font-semibold">FR5</span>
+                            <div>
+                                <p class="font-semibold text-slate-200">Administrative Approval &amp; Record Locking
+                                    (Rules 4, 6 &amp; 7)</p>
+                                <p class="text-slate-400 text-[11px] mt-0.5">Administrators approve or reject Pending
+                                    records, permanently locking finalised decisions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400 font-mono-code">
+                    <span>FSKIK • DES3083 GROUP 5</span>
+                    <span>TANJONG MALIM, PERAK</span>
+                </div>
+            </div>
+
+            <!-- Right Login Form Panel -->
+            <div class="lg:col-span-6 p-8 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold text-slate-900">Sign In to UPSI FFBS</h2>
+                    <p class="text-xs text-slate-500 mt-1">Enter your authorised UPSI staff or student ID credentials.
+                    </p>
+
+                    <div id="loginErrorAlert"
+                        class="hidden mt-4 p-3 rounded bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium">
+                    </div>
+
+                    <form onsubmit="handleLogin(event)" class="mt-6 space-y-4">
+                        <div>
+                            <label for="loginUsername" class="block text-xs font-medium text-slate-700 mb-1.5">
+                                Username / Staff ID
+                            </label>
+                            <input type="text" id="loginUsername" required autocomplete="username"
+                                placeholder="e.g. haikal, aikman, or admin"
+                                class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900">
+                        </div>
+
+                        <div>
+                            <label for="loginPassword" class="block text-xs font-medium text-slate-700 mb-1.5">
+                                Password
+                            </label>
+                            <input type="password" id="loginPassword" required autocomplete="current-password"
+                                placeholder="Enter password"
+                                class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900">
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit"
+                                class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold uppercase tracking-wider rounded transition-colors">
+                                Log In (FR1)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Client Prototype Evaluation Switcher -->
+                <div class="mt-8 pt-5 border-t border-slate-200">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider font-mono-code">
+                            UPSI Demo Accounts (Lecturer Review)
+                        </span>
+                        <span class="text-[10px] text-slate-400 font-mono-code">One-Click Login</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="quickAuthenticate('haikal', 'user123')"
+                            class="text-left p-2.5 border border-slate-200 rounded hover:border-slate-900 hover:bg-slate-50 transition-colors">
+                            <div class="text-xs font-semibold text-slate-900">Haikal</div>
+                            <div class="text-[10px] text-slate-500 font-mono-code mt-0.5">User • FSKIK</div>
+                        </button>
+                        <button type="button" onclick="quickAuthenticate('aikman', 'user123')"
+                            class="text-left p-2.5 border border-slate-200 rounded hover:border-slate-900 hover:bg-slate-50 transition-colors">
+                            <div class="text-xs font-semibold text-slate-900">Aikman</div>
+                            <div class="text-[10px] text-slate-500 font-mono-code mt-0.5">User • FPM</div>
+                        </button>
+                        <button type="button" onclick="quickAuthenticate('admin', 'admin123')"
+                            class="text-left p-2.5 border border-slate-200 rounded hover:border-slate-900 hover:bg-slate-50 transition-colors">
+                            <div class="text-xs font-semibold text-slate-900">En. Razak</div>
+                            <div class="text-[10px] text-slate-500 font-mono-code mt-0.5">Admin • FSKIK</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- AUTHENTICATED APPLICATION SHELL -->
+    <div id="appShell" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 no-print">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left UPSI Sidebar Navigation -->
+            <aside class="lg:col-span-3 xl:col-span-2 bg-white border border-slate-200 rounded-lg overflow-hidden">
+                <div class="p-4 border-b border-slate-200 bg-slate-50/60">
+                    <span id="sidebarRoleTag"
+                        class="inline-block text-[10px] font-mono-code uppercase px-2 py-0.5 rounded font-semibold bg-slate-900 text-white">
+                        Role
+                    </span>
+                    <p id="sidebarUserName" class="text-xs font-semibold text-slate-900 mt-2 truncate"></p>
+                    <p id="sidebarUserDept" class="text-[11px] text-slate-500 truncate"></p>
+                </div>
+
+                <nav class="p-2 space-y-1 text-xs font-medium">
+                    <button type="button" id="navTabBookings" onclick="switchTab('BOOKINGS')"
+                        class="w-full text-left px-3 py-2.5 rounded flex items-center justify-between transition-colors bg-slate-900 text-white">
+                        <span id="navTabBookingsLabel">Booking Requisitions</span>
+                        <span id="navTabBookingsCount"
+                            class="font-mono-code text-[11px] px-1.5 py-0.2 bg-slate-800 text-amber-400 rounded">0</span>
+                    </button>
+
+                    <button type="button" id="navTabCatalog" onclick="switchTab('CATALOG')"
+                        class="w-full text-left px-3 py-2.5 rounded flex items-center justify-between text-slate-700 hover:bg-slate-100 transition-colors">
+                        <span>UPSI Faculty Directory</span>
+                        <span class="font-mono-code text-[10px] text-slate-400">9 Facilities</span>
+                    </button>
+
+                    <button type="button" id="navTabRules" onclick="switchTab('RULES')"
+                        class="w-full text-left px-3 py-2.5 rounded flex items-center justify-between text-slate-700 hover:bg-slate-100 transition-colors">
+                        <span>DES3083 Compliance</span>
+                        <span class="font-mono-code text-[10px] text-slate-400">Rules 1–10</span>
+                    </button>
+                </nav>
+
+                <div class="p-4 border-t border-slate-200 bg-slate-50/50 space-y-2">
+                    <p class="text-[10px] font-mono-code uppercase text-slate-400 font-semibold">Prototype Controls</p>
+                    <button type="button" onclick="resetSeedDataset()"
+                        class="w-full py-1.5 px-3 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded transition-colors">
+                        Restore UPSI Seed Data
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Workspace Container -->
+            <main class="lg:col-span-9 xl:col-span-10 space-y-6">
+
+                <!-- Global Notification Banner -->
+                <div id="globalToast" class="hidden rounded-md border p-3.5 flex items-center justify-between">
+                    <div class="flex items-center space-x-2.5">
+                        <span id="globalToastDot" class="w-2 h-2 rounded-full shrink-0"></span>
+                        <p id="globalToastText" class="text-xs font-medium"></p>
+                    </div>
+                    <button type="button" onclick="hideToast()"
+                        class="text-xs font-medium underline ml-4">Dismiss</button>
+                </div>
+
+                <!-- TAB 1A: FACULTY USER WORKSPACE (FR2, FR3, FR4) -->
+                <div id="userBookingsTab" class="hidden space-y-6">
+
+                    <!-- User KPI Summary Strip -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <span class="text-[11px] font-mono-code uppercase text-slate-500">My Total Requests</span>
+                            <p id="uStatTotal" class="text-2xl font-semibold text-slate-900 font-mono-code mt-1">0</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <span class="text-[11px] font-mono-code uppercase text-amber-700">Pending (Editable)</span>
+                            <p id="uStatPending" class="text-2xl font-semibold text-amber-700 font-mono-code mt-1">0</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <span class="text-[11px] font-mono-code uppercase text-emerald-700">Approved (Locked)</span>
+                            <p id="uStatApproved" class="text-2xl font-semibold text-emerald-700 font-mono-code mt-1">0
+                            </p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <span class="text-[11px] font-mono-code uppercase text-rose-700">Rejected (Locked)</span>
+                            <p id="uStatRejected" class="text-2xl font-semibold text-rose-700 font-mono-code mt-1">0</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+                        <!-- Left Column: Requisition Form (FR2 Add & FR4 Update) -->
+                        <div class="xl:col-span-4 bg-white border border-slate-200 rounded-lg overflow-hidden">
+                            <div
+                                class="px-5 py-4 border-b border-slate-200 bg-slate-50/60 flex items-center justify-between">
+                                <div>
+                                    <h2 id="userFormTitle" class="text-sm font-semibold text-slate-900">New UPSI
+                                        Facility Booking</h2>
+                                    <p id="userFormSubtitle" class="text-[11px] text-slate-500">Every new record starts
+                                        as Pending (Rule 5).</p>
+                                </div>
+                                <span id="userFormBadge"
+                                    class="text-[10px] font-mono-code uppercase px-2 py-0.5 bg-slate-900 text-white rounded font-medium">
+                                    FR2 • ADD
+                                </span>
+                            </div>
+
+                            <form id="userBookingForm" onsubmit="handleUserFormSubmit(event)" class="p-5 space-y-4">
+                                <input type="hidden" id="editRecordId" value="">
+
+                                <!-- Optional Faculty Filter Helper (UI convenience to narrow down the facility dropdown) -->
+                                <div>
+                                    <label for="fFacultyFilter" class="block text-xs font-medium text-slate-700 mb-1">
+                                        Filter by UPSI Faculty
+                                    </label>
+                                    <select id="fFacultyFilter" onchange="populateFacilityOptions()"
+                                        class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded text-slate-700 font-medium focus:outline-none focus:border-slate-900">
+                                        <option value="ALL">All UPSI Faculties (Show All Facilities)</option>
+                                        <option value="FSKIK">FSKIK — Fakulti Komputeran dan Meta-Teknologi</option>
+                                        <option value="FSMT">FSMT — Fakulti Sains dan Matematik</option>
+                                        <option value="FPM">FPM — Fakulti Pembangunan Manusia</option>
+                                        <option value="FPE">FPE — Fakulti Pengurusan dan Ekonomi</option>
+                                        <option value="FBK">FBK — Fakulti Bahasa dan Komunikasi</option>
+                                        <option value="FSK">FSK — Fakulti Sains Kemanusiaan</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="fFacility" class="block text-xs font-medium text-slate-700 mb-1">
+                                        Facility Name <span class="text-rose-600">*</span>
+                                    </label>
+                                    <select id="fFacility" required onchange="updateFacilityHelper()"
+                                        class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900">
+                                    </select>
+                                    <p id="facilitySpecHint"
+                                        class="text-[11px] text-slate-500 mt-1 font-mono-code leading-relaxed">Select a
+                                        UPSI facility to view campus location and capacity.</p>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="fDate" class="block text-xs font-medium text-slate-700 mb-1">
+                                            Booking Date <span class="text-rose-600">*</span>
+                                        </label>
+                                        <input type="date" id="fDate" required
+                                            class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900">
+                                    </div>
+                                    <div>
+                                        <label for="fTime" class="block text-xs font-medium text-slate-700 mb-1">
+                                            Time Slot <span class="text-rose-600">*</span>
+                                        </label>
+                                        <select id="fTime" required
+                                            class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900">
+                                            <option value="">Select slot...</option>
+                                            <option value="08:00 AM - 10:00 AM">08:00 AM - 10:00 AM</option>
+                                            <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</option>
+                                            <option value="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</option>
+                                            <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM</option>
+                                            <option value="08:00 AM - 12:00 PM (Half Day)">08:00 AM - 12:00 PM (Half
+                                                Day)</option>
+                                            <option value="02:00 PM - 06:00 PM (Half Day)">02:00 PM - 06:00 PM (Half
+                                                Day)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <label for="fPurpose" class="block text-xs font-medium text-slate-700">
+                                            Booking Purpose <span class="text-rose-600">*</span>
+                                        </label>
+                                        <span id="charCounter" class="text-[10px] font-mono-code text-slate-400">0 /
+                                            200</span>
+                                    </div>
+                                    <textarea id="fPurpose" rows="3" maxlength="200" required
+                                        oninput="updateCharCount()"
+                                        placeholder="e.g. DES3083 Software Engineering Process Tutorial / FYP Viva Presentation..."
+                                        class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900"></textarea>
+                                </div>
+
+                                <div class="pt-1 flex items-center gap-2">
+                                    <button type="submit" id="userSubmitBtn"
+                                        class="flex-1 py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold uppercase tracking-wider rounded transition-colors">
+                                        Submit Booking (FR2)
+                                    </button>
+                                    <button type="button" id="userCancelEditBtn" onclick="resetUserForm()"
+                                        class="hidden py-2.5 px-3 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded transition-colors">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div
+                                class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500 space-y-1">
+                                <p><strong class="text-slate-700">Rule 3 &amp; 5:</strong> Every new booking starts as
+                                    <span class="font-mono-code">Pending</span>. Users may update (FR4) or delete (FR3)
+                                    their own <span class="font-mono-code">Pending</span> bookings.</p>
+                                <p><strong class="text-slate-700">Rule 7:</strong> Processed records (<span
+                                        class="font-mono-code">Approved</span> / <span
+                                        class="font-mono-code">Rejected</span>) are locked.</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: User Requisitions Table & Filters (Rule 9, FR3, FR4) -->
+                        <div class="xl:col-span-8 bg-white border border-slate-200 rounded-lg overflow-hidden">
+                            <div
+                                class="p-4 sm:px-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-slate-900">My UPSI Facility Booking Records
+                                    </h3>
+                                    <p class="text-[11px] text-slate-500">Showing records submitted under your account
+                                        (Rule 3 &amp; Rule 9).</p>
+                                </div>
+
+                                <!-- Search & Status Filter Bar -->
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <input type="text" id="userSearchInput" oninput="renderUserTable()"
+                                        placeholder="Search faculty, room, purpose..."
+                                        class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 w-48">
+                                    <select id="userStatusFilter" onchange="renderUserTable()"
+                                        class="px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded text-slate-700 font-medium focus:outline-none focus:border-slate-900">
+                                        <option value="ALL">All Statuses</option>
+                                        <option value="Pending">Pending Only</option>
+                                        <option value="Approved">Approved Only</option>
+                                        <option value="Rejected">Rejected Only</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr
+                                            class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                                            <th class="py-3 px-4 w-24">Ref ID</th>
+                                            <th class="py-3 px-4">UPSI Facility &amp; Purpose</th>
+                                            <th class="py-3 px-4 w-44">Date &amp; Time</th>
+                                            <th class="py-3 px-4 w-28">Status</th>
+                                            <th class="py-3 px-4 w-48 text-right">Actions (FR3 / FR4)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="userRecordsTbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- TAB 1B: ADMINISTRATOR APPROVAL WORKSPACE (FR5 & Rules 4, 6, 7) -->
+                <div id="adminBookingsTab" class="hidden space-y-6">
+
+                    <!-- Admin KPI Summary Strip -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <span class="text-[11px] font-mono-code uppercase text-slate-500">All Faculty
+                                Bookings</span>
+                            <p id="aStatTotal" class="text-2xl font-semibold text-slate-900 font-mono-code mt-1">0</p>
+                        </div>
+                        <div class="bg-white border border-amber-300 rounded-lg p-4 bg-amber-50/20">
+                            <span class="text-[11px] font-mono-code uppercase text-amber-800 font-semibold">Pending
+                                Approval (FR5)</span>
+                            <p id="aStatPending" class="text-2xl font-semibold text-amber-700 font-mono-code mt-1">0</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <span class="text-[11px] font-mono-code uppercase text-emerald-700">Approved &amp;
+                                Locked</span>
+                            <p id="aStatApproved" class="text-2xl font-semibold text-emerald-700 font-mono-code mt-1">0
+                            </p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <span class="text-[11px] font-mono-code uppercase text-rose-700">Rejected &amp;
+                                Locked</span>
+                            <p id="aStatRejected" class="text-2xl font-semibold text-rose-700 font-mono-code mt-1">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Admin Master Table Card -->
+                    <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+                        <div
+                            class="p-4 sm:px-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                            <div>
+                                <div class="flex items-center space-x-2">
+                                    <h2 class="text-sm font-semibold text-slate-900">UPSI Faculty Facility Approval
+                                        Queue</h2>
+                                    <span
+                                        class="text-[10px] font-mono-code uppercase px-2 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-700">
+                                        FR5 • Administrator Console
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Approve or Reject Pending booking requests
+                                    across UPSI faculties. Processed records are permanently locked (Rule 7).</p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input type="text" id="adminSearchInput" oninput="renderAdminTable()"
+                                    placeholder="Search requester, faculty, room..."
+                                    class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 w-52">
+                                <select id="adminFacultyFilter" onchange="renderAdminTable()"
+                                    class="px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded text-slate-700 font-medium focus:outline-none focus:border-slate-900">
+                                    <option value="ALL">All UPSI Faculties</option>
+                                    <option value="[FSKIK]">FSKIK</option>
+                                    <option value="[FSMT]">FSMT</option>
+                                    <option value="[FPM]">FPM</option>
+                                    <option value="[FPE]">FPE</option>
+                                    <option value="[FBK]">FBK</option>
+                                    <option value="[FSK]">FSK</option>
+                                </select>
+                                <select id="adminStatusFilter" onchange="renderAdminTable()"
+                                    class="px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded text-slate-700 font-medium focus:outline-none focus:border-slate-900">
+                                    <option value="ALL">All Statuses</option>
+                                    <option value="Pending">Pending Review</option>
+                                    <option value="Approved">Approved</option>
+                                    <option value="Rejected">Rejected</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr
+                                        class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                                        <th class="py-3 px-4 w-24">Ref ID</th>
+                                        <th class="py-3 px-4 w-48">Requester</th>
+                                        <th class="py-3 px-4">UPSI Facility &amp; Purpose</th>
+                                        <th class="py-3 px-4 w-44">Date &amp; Time</th>
+                                        <th class="py-3 px-4 w-28">Status</th>
+                                        <th class="py-3 px-4 w-52 text-right">Decision (FR5)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminRecordsTbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TAB 2: UPSI FACULTY FACILITY DIRECTORY (Supporting UI View — Obeys Rule 2 single DB table) -->
+                <div id="catalogTab" class="hidden space-y-4">
+                    <div class="bg-white border border-slate-200 rounded-lg p-5">
+                        <div
+                            class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-200">
+                            <div>
+                                <h2 class="text-sm font-semibold text-slate-900">UPSI Faculty Facility Directory</h2>
+                                <p class="text-xs text-slate-500">Available laboratories, microteaching rooms, and
+                                    executive boardrooms across Kampus Sultan Azlan Shah (KSAS) and Kampus Sultan Abdul
+                                    Jalil Shah (KSAJS).</p>
+                            </div>
+                            <span class="text-[11px] font-mono-code text-slate-500">Operating Hours: 08:00 AM – 06:00
+                                PM</span>
+                        </div>
+
+                        <div id="facilityCatalogGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: DES3083 GOVERNANCE & BUSINESS RULES COMPLIANCE MATRIX -->
+                <div id="rulesTab" class="hidden space-y-4">
+                    <div class="bg-white border border-slate-200 rounded-lg p-5">
+                        <div class="pb-4 border-b border-slate-200">
+                            <h2 class="text-sm font-semibold text-slate-900">DES3083 Group 5 Specification &amp;
+                                Business Rules Compliance</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Rapid Application Development (RAD) Model — Faculty
+                                Facility Booking System.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs">
+                            <div class="border border-slate-200 rounded p-4 space-y-2">
+                                <p class="font-mono-code font-semibold text-slate-900 uppercase">Approved Functional
+                                    Requirements (FR1–FR5)</p>
+                                <ul class="space-y-1.5 text-slate-600">
+                                    <li><strong class="text-slate-900 font-mono-code">FR1:</strong> Faculty users and
+                                        administrators shall log in and log out using authorised accounts.</li>
+                                    <li><strong class="text-slate-900 font-mono-code">FR2:</strong> Faculty users shall
+                                        add a booking record containing facility name, booking date, time and purpose.
+                                    </li>
+                                    <li><strong class="text-slate-900 font-mono-code">FR3:</strong> Faculty users shall
+                                        delete a Pending booking record.</li>
+                                    <li><strong class="text-slate-900 font-mono-code">FR4:</strong> Faculty users shall
+                                        update a Pending booking record.</li>
+                                    <li><strong class="text-slate-900 font-mono-code">FR5:</strong> The administrator
+                                        shall approve or reject a Pending booking record.</li>
+                                </ul>
+                            </div>
+
+                            <div class="border border-slate-200 rounded p-4 space-y-2">
+                                <p class="font-mono-code font-semibold text-slate-900 uppercase">Common Business Rules
+                                    (1–10) &amp; Scope</p>
+                                <ul class="space-y-1.5 text-slate-600">
+                                    <li><strong class="text-slate-900">Rule 1 &amp; 2:</strong> Supports strictly two
+                                        roles (<span class="font-mono-code">User</span>, <span
+                                            class="font-mono-code">Administrator</span>) and one main record type (<span
+                                            class="font-mono-code">facility_bookings</span>).</li>
+                                    <li><strong class="text-slate-900">Rule 3 &amp; 4:</strong> Users manage their own
+                                        <span class="font-mono-code">Pending</span> records; Administrators view and
+                                        process <span class="font-mono-code">Pending</span> records.</li>
+                                    <li><strong class="text-slate-900">Rule 5 &amp; 6:</strong> Every new record starts
+                                        as <span class="font-mono-code">Pending</span> and transitions to <span
+                                            class="font-mono-code">Approved</span> or <span
+                                            class="font-mono-code">Rejected</span>.</li>
+                                    <li><strong class="text-slate-900">Rule 7:</strong> Processed records cannot be
+                                        updated, deleted, or re-processed through the normal interface.</li>
+                                    <li><strong class="text-slate-900">Scope Limitation:</strong> Automatic availability
+                                        checking and conflict detection are excluded per Group 5 instructions.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- REQUISITION SLIP / INSPECTOR MODAL -->
+    <div id="recordModal"
+        class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
+        <div class="bg-white border border-slate-200 rounded-lg max-w-lg w-full overflow-hidden shadow-lg">
+            <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+                <div>
+                    <span id="modalRefId" class="font-mono-code text-xs font-bold text-slate-900">#BK-0000</span>
+                    <h3 class="text-sm font-semibold text-slate-900">UPSI Facility Booking Requisition Slip</h3>
+                </div>
+                <button type="button" onclick="closeRecordModal()"
+                    class="text-xs font-medium text-slate-500 hover:text-slate-900">
+                    Close [ESC]
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4 text-xs">
+                <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                    <span class="text-slate-500">Booking Status</span>
+                    <div id="modalStatusBadge"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 py-2 border-b border-slate-100">
+                    <div>
+                        <span class="text-slate-500 block">Requested By</span>
+                        <span id="modalRequester" class="font-semibold text-slate-900 mt-0.5 block"></span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">Submission Timestamp</span>
+                        <span id="modalCreated" class="font-mono-code text-slate-800 mt-0.5 block"></span>
+                    </div>
+                </div>
+                <div class="py-2 border-b border-slate-100">
+                    <span class="text-slate-500 block">UPSI Faculty &amp; Facility Name</span>
+                    <span id="modalFacility" class="font-semibold text-slate-900 text-sm mt-0.5 block"></span>
+                </div>
+                <div class="grid grid-cols-2 gap-4 py-2 border-b border-slate-100">
+                    <div>
+                        <span class="text-slate-500 block">Booking Date</span>
+                        <span id="modalDate" class="font-mono-code font-semibold text-slate-900 mt-0.5 block"></span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">Time Slot</span>
+                        <span id="modalTime" class="font-mono-code text-slate-800 mt-0.5 block"></span>
+                    </div>
+                </div>
+                <div class="py-2">
+                    <span class="text-slate-500 block">Official Purpose</span>
+                    <p id="modalPurpose"
+                        class="text-slate-800 mt-1 p-3 bg-slate-50 border border-slate-200 rounded leading-relaxed"></p>
+                </div>
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded text-[11px] text-slate-500 font-mono-code">
+                    Rule 7 State: <span id="modalLockState" class="font-semibold text-slate-800"></span>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                <button type="button" onclick="window.print()"
+                    class="px-3 py-1.5 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded transition-colors">
+                    Print Requisition Slip
+                </button>
+                <button type="button" onclick="closeRecordModal()"
+                    class="px-4 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded transition-colors">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 mt-auto no-print">
+        <div
+            class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <div>Universiti Pendidikan Sultan Idris (UPSI) — DES3083 Software Engineering Process (Group 5 • RAD Model)
+            </div>
+            <div class="font-mono-code text-[11px]">FSKIK • Compliant with FR1–FR5 &amp; Common Business Rules 1–10
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- UPSI FACULTY FACILITIES DIRECTORY (UI Reference Only — Obeys Rule 2 single main record type) ---
+        const UPSI_FACILITIES = [
+            {
+                facultyCode: 'FSKIK',
+                facultyFull: 'Fakulti Komputeran dan Meta-Teknologi (FSKIK)',
+                name: '[FSKIK] Makmal Kejuruteraan Perisian 1 (Blok B, KSAS)',
+                code: 'FSKIK-MKP1',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '40 Workstations',
+                equipment: 'Dual-Monitor PCs, Smartboard, Gigabit LAN'
+            },
+            {
+                facultyCode: 'FSKIK',
+                facultyFull: 'Fakulti Komputeran dan Meta-Teknologi (FSKIK)',
+                name: '[FSKIK] Makmal Multimedia & Realiti Maya (Aras 2, KSAJS)',
+                code: 'FSKIK-MMVR',
+                campus: 'Kampus Sultan Abdul Jalil Shah',
+                capacity: '35 Workstations',
+                equipment: 'iMac Studio Nodes, VR Headsets, 4K Projector'
+            },
+            {
+                facultyCode: 'FSKIK',
+                facultyFull: 'Fakulti Komputeran dan Meta-Teknologi (FSKIK)',
+                name: '[FSKIK] Bilik Mesyuarat Utama FSKIK (Bangunan Malim Sarjana)',
+                code: 'FSKIK-BMU1',
+                campus: 'Kampus Sultan Abdul Jalil Shah',
+                capacity: '28 Seats',
+                equipment: 'Teleconferencing System, Dual 75" Smart TV, PA System'
+            },
+            {
+                facultyCode: 'FSMT',
+                facultyFull: 'Fakulti Sains dan Matematik (FSMT)',
+                name: '[FSMT] Makmal Komputer & Statistik Data (Blok 1, KSAS)',
+                code: 'FSMT-MKSD',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '40 Workstations',
+                equipment: 'SPSS / MATLAB / Python Workstations, Laser Projector'
+            },
+            {
+                facultyCode: 'FSMT',
+                facultyFull: 'Fakulti Sains dan Matematik (FSMT)',
+                name: '[FSMT] Bilik Seminar Sains & Matematik (Blok Pentadbiran FSMT)',
+                code: 'FSMT-BSSM',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '50 Seats',
+                equipment: 'Interactive Rostrum, Wireless Mic Array, Projector'
+            },
+            {
+                facultyCode: 'FPM',
+                facultyFull: 'Fakulti Pembangunan Manusia (FPM)',
+                name: '[FPM] Bilik Microteaching & Simulasi Pedagogi 1 (KSAS)',
+                code: 'FPM-BMSP1',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '30 Seats',
+                equipment: 'PTZ Observation Cameras, Audio Recording Console, Smartboard'
+            },
+            {
+                facultyCode: 'FPE',
+                facultyFull: 'Fakulti Pengurusan dan Ekonomi (FPE)',
+                name: '[FPE] Bilik Persidangan Eksekutif FPE (Blok A, KSAS)',
+                code: 'FPE-BPE1',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '32 Seats',
+                equipment: 'Executive Conference Table, Webex Board, LED Wall'
+            },
+            {
+                facultyCode: 'FBK',
+                facultyFull: 'Fakulti Bahasa dan Komunikasi (FBK)',
+                name: '[FBK] Makmal Bahasa Digital & Audio Visual (KSAJS)',
+                code: 'FBK-MBDAV',
+                campus: 'Kampus Sultan Abdul Jalil Shah',
+                capacity: '36 Booths',
+                equipment: 'Sanako Digital Language Console, Acoustic Headsets'
+            },
+            {
+                facultyCode: 'FSK',
+                facultyFull: 'Fakulti Sains Kemanusiaan (FSK)',
+                name: '[FSK] Bilik Kolokium Pascasiswazah FSK (KSAS)',
+                code: 'FSK-BKP1',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '45 Seats',
+                equipment: 'Viva Defense Setup, Dual Projectors, PA System'
+            }
+        ];
+
+        // --- AUTHORISED UPSI ACCOUNTS (Rule 1: Strictly User and Administrator) ---
+        const AUTHORISED_USERS = [
+            { id: 1, username: 'haikal', password: 'user123', fullName: 'Haikal', dept: 'FSKIK • Kejuruteraan Perisian', role: 'User' },
+            { id: 2, username: 'aikman', password: 'user123', fullName: 'Aikman', dept: 'FPM • Pendidikan & Pembangunan Manusia', role: 'User' },
+            { id: 3, username: 'admin', password: 'admin123', fullName: 'En. Ahmad Razak Bin Othman', dept: 'Pejabat Pentadbiran Fasiliti FSKIK', role: 'Administrator' }
+        ];
+
+        // --- SEED BOOKING RECORDS (Rule 2: Single main entity `facility_bookings`) ---
+        const SEED_RECORDS = [
+            {
+                id: 4101,
+                userId: 1,
+                requesterName: 'Haikal',
+                facilityName: '[FSKIK] Makmal Kejuruteraan Perisian 1 (Blok B, KSAS)',
+                bookingDate: '2026-11-12',
+                bookingTime: '10:00 AM - 12:00 PM',
+                purpose: 'DES3083 Software Engineering Process — Sesi Penilaian Prototaip RAD Kumpulan 5',
+                status: 'Pending',
+                createdAt: '2026-11-01 09:15'
+            },
+            {
+                id: 4102,
+                userId: 1,
+                requesterName: 'Haikal',
+                facilityName: '[FSKIK] Bilik Mesyuarat Utama FSKIK (Bangunan Malim Sarjana)',
+                bookingDate: '2026-11-06',
+                bookingTime: '02:00 PM - 04:00 PM',
+                purpose: 'Pembentangan Kemajuan Projek Tahun Akhir (SirahAble) Bersama Penyelia',
+                status: 'Approved',
+                createdAt: '2026-10-28 14:30'
+            },
+            {
+                id: 4103,
+                userId: 1,
+                requesterName: 'Haikal',
+                facilityName: '[FSKIK] Makmal Multimedia & Realiti Maya (Aras 2, KSAJS)',
+                bookingDate: '2026-11-04',
+                bookingTime: '08:00 AM - 10:00 AM',
+                purpose: 'Sesi Ujian Kebolehgunaan Antara Muka (UI/UX Usability Testing)',
+                status: 'Rejected',
+                createdAt: '2026-10-27 11:05'
+            },
+            {
+                id: 4104,
+                userId: 1,
+                requesterName: 'Haikal',
+                facilityName: '[FSMT] Makmal Komputer & Statistik Data (Blok 1, KSAS)',
+                bookingDate: '2026-11-18',
+                bookingTime: '02:00 PM - 06:00 PM (Half Day)',
+                purpose: 'Bengkel Pengujian Perisian & Pengesahan Pangkalan Data SQL',
+                status: 'Pending',
+                createdAt: '2026-11-02 08:40'
+            },
+            {
+                id: 4105,
+                userId: 2,
+                requesterName: 'Aikman',
+                facilityName: '[FPM] Bilik Microteaching & Simulasi Pedagogi 1 (KSAS)',
+                bookingDate: '2026-11-15',
+                bookingTime: '08:00 AM - 12:00 PM (Half Day)',
+                purpose: 'Simulasi Pengajaran Mikro & Persediaan Latihan Mengajar (e-RPH)',
+                status: 'Pending',
+                createdAt: '2026-11-01 16:20'
+            },
+            {
+                id: 4106,
+                userId: 2,
+                requesterName: 'Aikman',
+                facilityName: '[FBK] Makmal Bahasa Digital & Audio Visual (KSAJS)',
+                bookingDate: '2026-11-08',
+                bookingTime: '10:00 AM - 12:00 PM',
+                purpose: 'Rakaman Bahan Bantu Mengajar Interaktif',
+                status: 'Approved',
+                createdAt: '2026-10-29 10:00'
+            }
+        ];
+
+        const DB_KEY = 'upsi_ffbs_g5_rad_records';
+        let currentUser = null;
+        let activeTab = 'BOOKINGS';
+
+        function initDB() {
+            if (!localStorage.getItem(DB_KEY)) {
+                localStorage.setItem(DB_KEY, JSON.stringify(SEED_RECORDS));
+            }
+            populateFacilityOptions();
+            renderCatalogGrid();
+        }
+
+        function getRecords() {
+            if (!localStorage.getItem(DB_KEY)) {
+                localStorage.setItem(DB_KEY, JSON.stringify(SEED_RECORDS));
+            }
+            return JSON.parse(localStorage.getItem(DB_KEY) || '[]');
+        }
+
+        function saveRecords(records) {
+            localStorage.setItem(DB_KEY, JSON.stringify(records));
+        }
+
+        function resetSeedDataset() {
+            localStorage.setItem(DB_KEY, JSON.stringify(SEED_RECORDS));
+            resetUserForm();
+            refreshViews();
+            showToast('UPSI facility booking dataset restored to default evaluation state.', 'neutral');
+        }
+
+        function populateFacilityOptions(selectedValue = '') {
+            const facFilter = document.getElementById('fFacultyFilter') ? document.getElementById('fFacultyFilter').value : 'ALL';
+            const selectEl = document.getElementById('fFacility');
+            if (!selectEl) return;
+
+            const currentVal = selectedValue || selectEl.value;
+            const list = facFilter === 'ALL'
+                ? UPSI_FACILITIES
+                : UPSI_FACILITIES.filter(item => item.facultyCode === facFilter);
+
+            selectEl.innerHTML = '<option value="">Select UPSI facility...</option>' +
+                list.map(item => `<option value="${item.name}">${item.name}</option>`).join('');
+
+            if (currentVal && list.some(i => i.name === currentVal)) {
+                selectEl.value = currentVal;
+            }
+            updateFacilityHelper();
+        }
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('globalToast');
+            const dot = document.getElementById('globalToastDot');
+            const text = document.getElementById('globalToastText');
+
+            box.className = 'rounded-md border p-3.5 flex items-center justify-between ';
+            if (type === 'error') {
+                box.className += 'bg-rose-50 border-rose-200 text-rose-900';
+                dot.className = 'w-2 h-2 rounded-full shrink-0 bg-rose-600';
+            } else if (type === 'neutral') {
+                box.className += 'bg-slate-100 border-slate-300 text-slate-800';
+                dot.className = 'w-2 h-2 rounded-full shrink-0 bg-slate-600';
+            } else {
+                box.className += 'bg-emerald-50 border-emerald-200 text-emerald-900';
+                dot.className = 'w-2 h-2 rounded-full shrink-0 bg-emerald-600';
+            }
+            text.textContent = msg;
+            box.classList.remove('hidden');
+        }
+
+        function hideToast() {
+            document.getElementById('globalToast').classList.add('hidden');
+        }
+
+        function quickAuthenticate(u, p) {
+            document.getElementById('loginUsername').value = u;
+            document.getElementById('loginPassword').value = p;
+            document.querySelector('#authView form').requestSubmit();
+        }
+
+        // --- FR1: LOGIN & LOGOUT ---
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('loginUsername').value.trim().toLowerCase();
+            const p = document.getElementById('loginPassword').value;
+            const errBox = document.getElementById('loginErrorAlert');
+
+            const user = AUTHORISED_USERS.find(acc => acc.username === u && acc.password === p);
+            if (!user) {
+                errBox.textContent = 'Invalid UPSI credentials. Use the quick demo buttons below to test User or Admin roles.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            currentUser = user;
+            activeTab = 'BOOKINGS';
+            hideToast();
+            updateShellVisibility();
+            refreshViews();
+        }
+
+        function logout() {
+            currentUser = null;
+            resetUserForm();
+            hideToast();
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            updateShellVisibility();
+        }
+
+        function updateShellVisibility() {
+            const authView = document.getElementById('authView');
+            const appShell = document.getElementById('appShell');
+            const topSessionBar = document.getElementById('topSessionBar');
+
+            if (!currentUser) {
+                authView.classList.remove('hidden');
+                appShell.classList.add('hidden');
+                topSessionBar.classList.add('hidden');
+                topSessionBar.classList.remove('flex');
+                return;
+            }
+
+            authView.classList.add('hidden');
+            appShell.classList.remove('hidden');
+            topSessionBar.classList.remove('hidden');
+            topSessionBar.classList.add('flex');
+
+            document.getElementById('headerUserName').textContent = currentUser.fullName;
+            document.getElementById('headerUserMeta').textContent = `${currentUser.role} • ${currentUser.dept}`;
+
+            document.getElementById('sidebarRoleTag').textContent = currentUser.role;
+            document.getElementById('sidebarUserName').textContent = currentUser.fullName;
+            document.getElementById('sidebarUserDept').textContent = currentUser.dept;
+            document.getElementById('navTabBookingsLabel').textContent =
+                currentUser.role === 'Administrator' ? 'Approval Queue (FR5)' : 'My Bookings (FR2–4)';
+
+            switchTab(activeTab);
+        }
+
+        function switchTab(tabName) {
+            activeTab = tabName;
+            const userTab = document.getElementById('userBookingsTab');
+            const adminTab = document.getElementById('adminBookingsTab');
+            const catalogTab = document.getElementById('catalogTab');
+            const rulesTab = document.getElementById('rulesTab');
+
+            userTab.classList.add('hidden');
+            adminTab.classList.add('hidden');
+            catalogTab.classList.add('hidden');
+            rulesTab.classList.add('hidden');
+
+            const btnIds = ['navTabBookings', 'navTabCatalog', 'navTabRules'];
+            btnIds.forEach(id => {
+                const btn = document.getElementById(id);
+                btn.className = 'w-full text-left px-3 py-2.5 rounded flex items-center justify-between text-slate-700 hover:bg-slate-100 transition-colors';
+            });
+
+            if (tabName === 'BOOKINGS') {
+                document.getElementById('navTabBookings').className =
+                    'w-full text-left px-3 py-2.5 rounded flex items-center justify-between transition-colors bg-slate-900 text-white';
+                if (currentUser.role === 'Administrator') {
+                    adminTab.classList.remove('hidden');
+                } else {
+                    userTab.classList.remove('hidden');
+                }
+            } else if (tabName === 'CATALOG') {
+                document.getElementById('navTabCatalog').className =
+                    'w-full text-left px-3 py-2.5 rounded flex items-center justify-between transition-colors bg-slate-900 text-white';
+                catalogTab.classList.remove('hidden');
+            } else if (tabName === 'RULES') {
+                document.getElementById('navTabRules').className =
+                    'w-full text-left px-3 py-2.5 rounded flex items-center justify-between transition-colors bg-slate-900 text-white';
+                rulesTab.classList.remove('hidden');
+            }
+
+            refreshViews();
+        }
+
+        function refreshViews() {
+            if (!currentUser) return;
+            const all = getRecords();
+            if (currentUser.role === 'Administrator') {
+                document.getElementById('navTabBookingsCount').textContent = all.length;
+                renderAdminTable();
+            } else {
+                const mine = all.filter(r => r.userId === currentUser.id);
+                document.getElementById('navTabBookingsCount').textContent = mine.length;
+                renderUserTable();
+            }
+        }
+
+        function renderStatusBadge(status) {
+            if (status === 'Approved') {
+                return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 mr-1.5"></span>Approved
+                </span>`;
+            }
+            if (status === 'Rejected') {
+                return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-rose-50 text-rose-800 border border-rose-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-600 mr-1.5"></span>Rejected
+                </span>`;
+            }
+            return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5"></span>Pending
+            </span>`;
+        }
+
+        function updateFacilityHelper() {
+            const val = document.getElementById('fFacility').value;
+            const hint = document.getElementById('facilitySpecHint');
+            const found = UPSI_FACILITIES.find(item => item.name === val);
+            if (found) {
+                hint.textContent = `${found.code} • ${found.campus} • Capacity: ${found.capacity}`;
+            } else {
+                hint.textContent = 'Select a UPSI facility to view campus location and capacity.';
+            }
+        }
+
+        function updateCharCount() {
+            const len = document.getElementById('fPurpose').value.length;
+            document.getElementById('charCounter').textContent = `${len} / 200`;
+        }
+
+        // --- FR2 (CREATE) & FR4 (UPDATE PENDING) ---
+        function handleUserFormSubmit(e) {
+            e.preventDefault();
+            if (!currentUser || currentUser.role !== 'User') return;
+
+            const editId = document.getElementById('editRecordId').value;
+            const facilityName = document.getElementById('fFacility').value;
+            const bookingDate = document.getElementById('fDate').value;
+            const bookingTime = document.getElementById('fTime').value;
+            const purpose = document.getElementById('fPurpose').value.trim();
+
+            const records = getRecords();
+
+            if (editId) {
+                const idx = records.findIndex(r => r.id === Number(editId));
+                if (idx === -1) return;
+
+                if (records[idx].userId !== currentUser.id || records[idx].status !== 'Pending') {
+                    showToast('Rule 7 Violation: Processed records are locked and cannot be edited.', 'error');
+                    return;
+                }
+
+                records[idx].facilityName = facilityName;
+                records[idx].bookingDate = bookingDate;
+                records[idx].bookingTime = bookingTime;
+                records[idx].purpose = purpose;
+
+                saveRecords(records);
+                resetUserForm();
+                refreshViews();
+                showToast(`Pending booking #BK-${editId} updated successfully (FR4).`, 'success');
+            } else {
+                const nextId = records.length > 0 ? Math.max(...records.map(r => r.id)) + 1 : 4101;
+                const now = new Date();
+                const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+                records.unshift({
+                    id: nextId,
+                    userId: currentUser.id,
+                    requesterName: currentUser.fullName,
+                    facilityName,
+                    bookingDate,
+                    bookingTime,
+                    purpose,
+                    status: 'Pending',
+                    createdAt: timestamp
+                });
+
+                saveRecords(records);
+                resetUserForm();
+                refreshViews();
+                showToast(`Booking #BK-${nextId} created with initial status Pending (FR2 & Rule 5).`, 'success');
+            }
+        }
+
+        function populateEditForm(id) {
+            const records = getRecords();
+            const rec = records.find(r => r.id === id);
+            if (!rec) return;
+
+            if (rec.userId !== currentUser.id || rec.status !== 'Pending') {
+                showToast('Rule 7 Guard: Only your own Pending records can be edited.', 'error');
+                return;
+            }
+
+            document.getElementById('fFacultyFilter').value = 'ALL';
+            populateFacilityOptions(rec.facilityName);
+
+            document.getElementById('editRecordId').value = rec.id;
+            document.getElementById('fFacility').value = rec.facilityName;
+            document.getElementById('fDate').value = rec.bookingDate;
+            document.getElementById('fTime').value = rec.bookingTime;
+            document.getElementById('fPurpose').value = rec.purpose;
+            updateFacilityHelper();
+            updateCharCount();
+
+            document.getElementById('userFormTitle').textContent = `Update Booking #BK-${rec.id}`;
+            document.getElementById('userFormSubtitle').textContent = 'Editing unprocessed Pending booking record.';
+            document.getElementById('userFormBadge').textContent = 'FR4 • EDIT';
+            document.getElementById('userSubmitBtn').textContent = 'Save Changes (FR4)';
+            document.getElementById('userCancelEditBtn').classList.remove('hidden');
+        }
+
+        function resetUserForm() {
+            const form = document.getElementById('userBookingForm');
+            if (form) form.reset();
+            document.getElementById('editRecordId').value = '';
+            document.getElementById('fFacultyFilter').value = 'ALL';
+            populateFacilityOptions();
+            document.getElementById('userFormTitle').textContent = 'New UPSI Facility Booking';
+            document.getElementById('userFormSubtitle').textContent = 'Every new record starts as Pending (Rule 5).';
+            document.getElementById('userFormBadge').textContent = 'FR2 • ADD';
+            document.getElementById('userSubmitBtn').textContent = 'Submit Booking (FR2)';
+            document.getElementById('userCancelEditBtn').classList.add('hidden');
+            updateFacilityHelper();
+            updateCharCount();
+        }
+
+        // --- FR3: DELETE PENDING BOOKING ---
+        function handleDeleteRecord(id) {
+            let records = getRecords();
+            const rec = records.find(r => r.id === id);
+            if (!rec) return;
+
+            if (rec.userId !== currentUser.id || rec.status !== 'Pending') {
+                showToast('Rule 7 Guard: Processed records cannot be deleted.', 'error');
+                return;
+            }
+
+            if (!confirm(`Confirm deletion of Pending booking #BK-${id} (${rec.facilityName})?`)) return;
+
+            records = records.filter(r => r.id !== id);
+            saveRecords(records);
+            if (Number(document.getElementById('editRecordId').value) === id) {
+                resetUserForm();
+            }
+            refreshViews();
+            showToast(`Pending booking #BK-${id} deleted (FR3).`, 'neutral');
+        }
+
+        function renderUserTable() {
+            const tbody = document.getElementById('userRecordsTbody');
+            const mine = getRecords().filter(r => r.userId === currentUser.id);
+
+            document.getElementById('uStatTotal').textContent = mine.length;
+            document.getElementById('uStatPending').textContent = mine.filter(r => r.status === 'Pending').length;
+            document.getElementById('uStatApproved').textContent = mine.filter(r => r.status === 'Approved').length;
+            document.getElementById('uStatRejected').textContent = mine.filter(r => r.status === 'Rejected').length;
+
+            const q = (document.getElementById('userSearchInput').value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('userStatusFilter').value;
+
+            const filtered = mine.filter(r => {
+                const matchStatus = statusFilter === 'ALL' || r.status === statusFilter;
+                const matchQuery = !q ||
+                    `#bk-${r.id}`.includes(q) ||
+                    r.facilityName.toLowerCase().includes(q) ||
+                    r.purpose.toLowerCase().includes(q) ||
+                    r.bookingDate.includes(q);
+                return matchStatus && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">No UPSI booking records match your filter criteria.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => {
+                const isPending = r.status === 'Pending';
+                const actions = isPending
+                    ? `<div class="inline-flex items-center space-x-1.5">
+                        <button type="button" onclick="openRecordModal(${r.id})" class="px-2 py-1 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded transition-colors">Slip</button>
+                        <button type="button" onclick="populateEditForm(${r.id})" class="px-2.5 py-1 text-xs font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded transition-colors">Edit</button>
+                        <button type="button" onclick="handleDeleteRecord(${r.id})" class="px-2.5 py-1 text-xs font-medium text-rose-700 bg-white border border-rose-200 hover:bg-rose-50 rounded transition-colors">Delete</button>
+                       </div>`
+                    : `<div class="inline-flex items-center space-x-2">
+                        <button type="button" onclick="openRecordModal(${r.id})" class="px-2 py-1 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded transition-colors">Slip</button>
+                        <span class="text-[11px] font-mono-code text-slate-400 uppercase">Locked</span>
+                       </div>`;
+
+                return `<tr class="hover:bg-slate-50/70 transition-colors">
+                    <td class="py-3.5 px-4 font-mono-code text-xs font-semibold text-slate-700">#BK-${r.id}</td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-semibold text-slate-900 text-xs sm:text-sm">${r.facilityName}</div>
+                        <div class="text-xs text-slate-500 mt-0.5 line-clamp-1">${r.purpose}</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs font-mono-code">
+                        <div class="font-medium text-slate-900">${r.bookingDate}</div>
+                        <div class="text-slate-500 text-[11px]">${r.bookingTime}</div>
+                    </td>
+                    <td class="py-3.5 px-4">${renderStatusBadge(r.status)}</td>
+                    <td class="py-3.5 px-4 text-right">${actions}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        // --- FR5: ADMINISTRATOR APPROVE / REJECT ---
+        function processAdminDecision(id, decision) {
+            if (!currentUser || currentUser.role !== 'Administrator') return;
+
+            const records = getRecords();
+            const idx = records.findIndex(r => r.id === id);
+            if (idx === -1) return;
+
+            if (records[idx].status !== 'Pending') {
+                showToast('Rule 7 Violation: Record has already been processed and is permanently locked.', 'error');
+                return;
+            }
+
+            records[idx].status = decision;
+            saveRecords(records);
+            refreshViews();
+            showToast(`Booking #BK-${id} marked as ${decision} (FR5). Record is now locked (Rule 7).`, 'success');
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminRecordsTbody');
+            const all = getRecords();
+
+            document.getElementById('aStatTotal').textContent = all.length;
+            document.getElementById('aStatPending').textContent = all.filter(r => r.status === 'Pending').length;
+            document.getElementById('aStatApproved').textContent = all.filter(r => r.status === 'Approved').length;
+            document.getElementById('aStatRejected').textContent = all.filter(r => r.status === 'Rejected').length;
+
+            const q = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
+            const facFilter = document.getElementById('adminFacultyFilter').value;
+            const statusFilter = document.getElementById('adminStatusFilter').value;
+
+            const filtered = all.filter(r => {
+                const matchFac = facFilter === 'ALL' || r.facilityName.startsWith(facFilter);
+                const matchStatus = statusFilter === 'ALL' || r.status === statusFilter;
+                const matchQuery = !q ||
+                    `#bk-${r.id}`.includes(q) ||
+                    r.requesterName.toLowerCase().includes(q) ||
+                    r.facilityName.toLowerCase().includes(q) ||
+                    r.purpose.toLowerCase().includes(q);
+                return matchFac && matchStatus && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-xs text-slate-400">No UPSI facility booking requests match the selected filter criteria.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => {
+                const isPending = r.status === 'Pending';
+                const controls = isPending
+                    ? `<div class="inline-flex items-center space-x-1.5">
+                        <button type="button" onclick="openRecordModal(${r.id})" class="px-2 py-1 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded transition-colors">Inspect</button>
+                        <button type="button" onclick="processAdminDecision(${r.id}, 'Approved')" class="px-2.5 py-1 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded transition-colors">Approve</button>
+                        <button type="button" onclick="processAdminDecision(${r.id}, 'Rejected')" class="px-2.5 py-1 text-xs font-medium text-rose-700 bg-white border border-rose-300 hover:bg-rose-50 rounded transition-colors">Reject</button>
+                       </div>`
+                    : `<div class="inline-flex items-center space-x-2">
+                        <button type="button" onclick="openRecordModal(${r.id})" class="px-2 py-1 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded transition-colors">Inspect</button>
+                        <span class="text-[11px] font-mono-code text-slate-400 uppercase">Finalised</span>
+                       </div>`;
+
+                return `<tr class="hover:bg-slate-50/70 transition-colors">
+                    <td class="py-3.5 px-4 font-mono-code text-xs font-semibold text-slate-700">#BK-${r.id}</td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-medium text-slate-900 text-xs">${r.requesterName}</div>
+                        <div class="text-[11px] text-slate-400 font-mono-code">Filed: ${r.createdAt || '2026-11-01'}</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-semibold text-slate-900 text-xs sm:text-sm">${r.facilityName}</div>
+                        <div class="text-xs text-slate-500 mt-0.5">${r.purpose}</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs font-mono-code">
+                        <div class="font-medium text-slate-900">${r.bookingDate}</div>
+                        <div class="text-slate-500 text-[11px]">${r.bookingTime}</div>
+                    </td>
+                    <td class="py-3.5 px-4">${renderStatusBadge(r.status)}</td>
+                    <td class="py-3.5 px-4 text-right">${controls}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function renderCatalogGrid() {
+            const grid = document.getElementById('facilityCatalogGrid');
+            if (!grid) return;
+            grid.innerHTML = UPSI_FACILITIES.map(f => `
+                <div class="border border-slate-200 rounded p-4 flex flex-col justify-between bg-slate-50/40">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-mono-code font-semibold px-2 py-0.5 bg-slate-900 text-amber-400 rounded">${f.code}</span>
+                            <span class="text-xs font-mono-code text-slate-600 font-medium">${f.capacity}</span>
+                        </div>
+                        <p class="text-[11px] font-medium text-slate-500 mt-2">${f.facultyFull}</p>
+                        <h3 class="text-sm font-semibold text-slate-900 mt-0.5">${f.name}</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${f.equipment}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500 font-mono-code">
+                        <span>${f.campus}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openRecordModal(id) {
+            const rec = getRecords().find(r => r.id === id);
+            if (!rec) return;
+
+            document.getElementById('modalRefId').textContent = `#BK-${rec.id}`;
+            document.getElementById('modalStatusBadge').innerHTML = renderStatusBadge(rec.status);
+            document.getElementById('modalRequester').textContent = rec.requesterName;
+            document.getElementById('modalCreated').textContent = rec.createdAt || '2026-11-01 09:00';
+            document.getElementById('modalFacility').textContent = rec.facilityName;
+            document.getElementById('modalDate').textContent = rec.bookingDate;
+            document.getElementById('modalTime').textContent = rec.bookingTime;
+            document.getElementById('modalPurpose').textContent = rec.purpose;
+            document.getElementById('modalLockState').textContent =
+                rec.status === 'Pending'
+                    ? 'UNLOCKED (Pending Admin Approval — Editable by Requester)'
+                    : `PERMANENTLY LOCKED (Rule 7 — Decision Finalised as ${rec.status})`;
+
+            document.getElementById('recordModal').classList.remove('hidden');
+        }
+
+        function closeRecordModal() {
+            document.getElementById('recordModal').classList.add('hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeRecordModal();
+        });
+
+        initDB();
+    </script>
+</body>
+
+</html>

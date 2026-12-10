@@ -1,0 +1,91 @@
+.calendar-toolbar { display: flex; justify-content: space-between; align-items: end; gap: 17px; flex-wrap: wrap; }
+.calendar-toolbar .page-title { margin-top: 7px; }
+.calendar-filters { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; }
+.calendar-filter { width: 150px; display: grid; gap: 7px; }
+.calendar-filter:nth-of-type(2) { width: 270px; }
+.calendar-filter label { color: var(--muted); font-size: 11px; font-weight: 800; }
+.calendar-filter select {
+    min-height: 44px; min-width: 0; width: 100%; padding: 0 12px;
+    border: 1px solid #cdd6e4; border-radius: 10px; background: #fff; color: #293b56; font-size: 12px; font-weight: 650;
+}
+.cal-shell { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(295px, .86fr); gap: 20px; align-items: start; }
+.cal-card { min-width: 0; border: 1px solid var(--border); border-radius: 17px; background: #fff; box-shadow: 0 8px 22px #283c5f08; }
+.cal-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 22px 23px; border-bottom: 1px solid var(--border);
+}
+.cal-head h2 { font-size: 19px; font-weight: 800; letter-spacing: -.055em; }
+.cal-head p { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.cal-month-actions { display: flex; align-items: center; gap: 7px; }
+.cal-nav, .cal-today {
+    min-height: 36px; display: inline-grid; place-items: center; padding: 0 11px;
+    border: 1px solid #dce3ee; border-radius: 9px; background: #fff; color: #3f5271; font-size: 12px; font-weight: 700;
+}
+.cal-nav { width: 36px; padding: 0; font-size: 21px; line-height: 1; }
+.cal-nav:hover, .cal-today:hover { background: #f4f7ff; border-color: #becbf7; }
+.cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; padding-inline: 17px; }
+.cal-weekdays { padding-block: 16px 6px; text-align: center; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.cal-days { padding-bottom: 18px; }
+.cal-day {
+    min-width: 0; min-height: 82px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
+    padding: 10px 7px; border: 1px solid transparent; border-radius: 11px; color: #33435e;
+}
+.cal-day:hover { background: #f3f6ff; border-color: #e0e8fe; }
+.cal-day.is-other { background: #f8f9fb; color: var(--muted); }
+.cal-day.is-selected { border-color: #6684ef; background: var(--primary-tint); box-shadow: inset 0 0 0 1px #6684ef; }
+.cal-number { align-self: start; font-size: 12px; font-weight: 800; }
+.cal-day.is-today .cal-number { padding: 2px 5px; border-radius: 6px; background: var(--primary-strong); color: #fff; }
+.cal-day.is-unbookable { background: #eef0f4; color: var(--muted); }
+.cal-day.is-unbookable:is(:hover, .is-selected) { border-color: #abb5c4; box-shadow: none; }
+.cal-day.is-unbookable.is-today .cal-number { background: #dce1e9; color: var(--muted); }
+.cal-day-count { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.cal-dot-row { display: flex; align-items: center; gap: 3px; }
+.cal-dot, .cal-key i { width: 7px; height: 7px; border-radius: 50%; background: var(--slot-color); }
+.available { --slot-color: #30967a; }
+.booked { --slot-color: #c45761; }
+.pending { --slot-color: #b37a1e; }
+.cal-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; padding: 15px 22px; border-top: 1px solid var(--border); }
+.cal-key { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; font-weight: 700; }
+.cal-key i { width: 9px; height: 9px; border-radius: 3px; }
+.cal-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 18px 20px; border-bottom: 1px solid var(--border); }
+.cal-summary-card { display: grid; gap: 4px; padding: 12px 10px; border: 1px solid var(--border); border-radius: 11px; background: #f7f9fc; }
+.cal-summary-card strong { color: var(--slot-color); font-size: 22px; font-weight: 800; letter-spacing: -.06em; }
+.cal-summary-card span { color: var(--muted); font-size: 11px; font-weight: 700; }
+.cal-day-list { max-height: 520px; overflow: auto; padding: 12px 19px 20px; }
+.cal-room { padding: 15px 1px 17px; border-bottom: 1px solid var(--border); }
+.cal-room:last-child { border: 0; }
+.cal-room-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 11px; }
+.cal-room-title { color: #243754; font-size: 12px; font-weight: 800; line-height: 1.45; }
+.cal-room-code, .cal-room-kpi { color: var(--muted); font-size: 11px; }
+.cal-room-code { margin-top: 4px; }
+.cal-room-kpi { white-space: nowrap; }
+.cal-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.cal-slot { min-height: 62px; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 9px; border: 1px solid var(--border); border-radius: 9px; }
+.cal-slot > span { color: #35445a; font-size: 11px; font-weight: 800; }
+.cal-slot small { font-size: 10px; font-weight: 800; }
+.cal-slot.available { background: #f2faf6; border-color: #d3eadf; color: #217458; }
+a.cal-slot.available:hover { border-color: #329673; background: #e6f7ee; }
+.cal-slot.booked { background: #fdf2f2; border-color: #f2dcdd; color: #9c3c45; }
+.cal-slot.pending { background: #fffaee; border-color: #f5e9ce; color: #875913; }
+.cal-notice { padding: 15px 22px; border-top: 1px solid var(--border); border-radius: 0 0 17px 17px; background: #f6f8fd; color: var(--muted); font-size: 11px; line-height: 1.65; }
+
+@media (max-width: 1250px) {
+    .cal-shell { grid-template-columns: minmax(0, 1fr); }
+    .cal-day-list { max-height: none; }
+    .cal-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+    .calendar-filters { width: 100%; }
+    .calendar-filter, .calendar-filter:nth-of-type(2) { flex: 1 1 150px; min-width: 0; width: auto; }
+    .cal-shell { gap: 13px; }
+    .cal-head { padding: 16px 14px; }
+    .cal-head h2 { font-size: 16px; }
+    .cal-weekdays, .cal-days { padding-inline: 7px; gap: 2px; }
+    .cal-day { min-height: 59px; padding: 6px 3px; border-radius: 7px; }
+    .cal-day-count { font-size: 9px; }
+    .cal-dot { width: 5px; height: 5px; }
+    .cal-foot { padding: 13px 12px; gap: 10px; }
+    .cal-summary { padding: 13px 12px; }
+    .cal-day-list { padding: 8px 12px 15px; }
+    .cal-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

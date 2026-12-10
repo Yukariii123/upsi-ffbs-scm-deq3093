@@ -1,0 +1,1918 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#ffffff"><meta name="description" content="UPSI Faculty Facility Booking System — educational RAD prototype for facility bookings, scheduling calendar and approvals.">
+ <title>UPSI Facilities | Booking & Availability Calendar</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+ <script src="https://cdn.tailwindcss.com"></script>
+ <style>
+:root{--bg:#f6f7fa;--surface:#fff;--ink:#172337;--muted:#758197;--border:#e6eaf0;--primary:#3558dc;--primary-strong:#2e4dc6;--primary-tint:#edf1ff;--navy:#14233e;--shadow:0 18px 60px rgba(27,45,85,.05)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,sans-serif;letter-spacing:-.018em;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}a{color:inherit;text-decoration:none}h1,h2,h3,h4,p{margin:0}.hidden{display:none!important}.symbol-library{position:absolute;width:0;height:0;overflow:hidden}.icon{display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.font-mono-code{font-family:'IBM Plex Mono',monospace}.text-small{font-size:12px}.subtle{color:var(--muted)}
+:focus-visible{outline:3px solid rgba(53,88,220,.38);outline-offset:3px}
+.btn{min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:9px;border-radius:10px;padding:11px 17px;font-size:13px;font-weight:700;border:1px solid transparent;transition:background .18s,color .18s,transform .18s,box-shadow .18s;white-space:nowrap}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 16px rgba(53,88,220,.16)}.btn-primary:hover{background:var(--primary-strong)}.btn-outline{background:#fff;border-color:#dfe5ef;color:#35435e}.btn-outline:hover{background:#f8faff;border-color:#b7c5ee}.btn-quiet{background:transparent;color:#506078}.btn-quiet:hover{background:#f2f5fa}.btn-sm{min-height:36px;padding:7px 12px;font-size:12px}.btn-block{width:100%}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--primary)}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--border);z-index:30;position:sticky;top:0}.topbar-inner{max-width:1440px;margin:auto;height:100%;display:flex;align-items:center;gap:28px;padding:0 40px}.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}.brand-mark{height:42px;width:42px;background:var(--navy);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:24px;letter-spacing:-.13em;padding-right:3px}.brand-mark b{color:#7895ff}.brand-copy{display:flex;flex-direction:column;gap:1px}.brand-copy strong{font-size:14px;letter-spacing:-.045em}.brand-copy span{font-size:11px;font-weight:500;color:#8590a2;letter-spacing:0}.topbar-nav{display:flex;align-items:center;gap:8px;margin-left:auto}.topbar-nav a{font-size:13px;font-weight:650;color:#617087;padding:10px 13px;border-radius:8px}.topbar-nav a:hover,.topbar-nav a.active{background:#f5f7fd;color:#263b6a}.topbar-right{margin-left:auto;display:flex;gap:12px;align-items:center}.topbar-nav + .topbar-right{margin-left:14px}.topbar-logged{display:flex;align-items:center;gap:14px}.identity-pill{display:flex;align-items:center;gap:11px;padding:0 10px 0 0}.avatar{width:35px;height:35px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:#e9efff;color:var(--primary);font-size:12px;font-weight:800}.identity-pill strong{display:block;font-size:12px}.identity-pill span{display:block;font-size:11px;color:var(--muted);margin-top:2px}.header-public{display:flex;align-items:center;gap:8px}.topbar:not(.logged-in) #topSessionBar{display:none!important}
+/* Public homepage */
+#homeView{background:#fff}.home-wrap{max-width:1240px;margin:auto;padding-left:34px;padding-right:34px}.hero{padding:92px 0 76px;background:radial-gradient(circle at 83% 16%,#edf2ff 0,transparent 28%),linear-gradient(180deg,#fff 0%,#fbfcff 100%);border-bottom:1px solid #edf0f5;overflow:hidden}.hero-layout{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:76px}.hero-copy h1{font-size:clamp(43px,5vw,72px);letter-spacing:-.075em;line-height:1.105;max-width:640px;margin:19px 0 22px;font-weight:750;color:#15233b}.hero-copy h1 span{color:var(--primary)}.hero-copy .lede{font-size:16px;line-height:1.8;max-width:475px;color:#68788f;letter-spacing:-.005em}.hero-ctas{display:flex;align-items:center;gap:12px;margin-top:31px;flex-wrap:wrap}.hero-ctas .btn{min-height:49px;padding-left:20px;padding-right:20px}.hero-trust{display:flex;align-items:center;gap:9px;margin-top:29px;color:#8290a5;font-size:12px}.hero-trust .icon{color:#358b7e}.hero-visual{position:relative;min-width:0}.mock-background{position:absolute;inset:-28px 32px 24px -22px;border-radius:30px;background:#eaf0ff;transform:rotate(-4deg);border:1px solid #e1e8ff}.mock-window{position:relative;background:#fff;border:1px solid #e3e9f3;border-radius:20px;box-shadow:0 30px 60px rgba(35,63,116,.12);overflow:hidden;transform:rotate(1deg)}.mock-top{height:54px;border-bottom:1px solid #ebeff6;padding:0 22px;display:flex;align-items:center;justify-content:space-between}.mock-top strong{font-size:12px}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#d8deec}.mock-content{padding:25px}.mock-header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:22px}.mock-header h3{font-size:21px;letter-spacing:-.055em;margin-top:5px}.mock-card{border:1px solid #e7ebf3;padding:16px;border-radius:13px;display:flex;align-items:center;gap:14px;margin-bottom:11px}.mock-card-icon{width:41px;height:41px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:#eef2ff;color:var(--primary)}.mock-card strong{font-size:13px}.mock-card span{font-size:11px;color:#8793a7;display:block;margin-top:5px}.mock-chip{display:inline-flex;font-size:10px;font-weight:700;border-radius:7px;padding:6px 8px;background:#edf7f3;color:#2a8e73;white-space:nowrap}.mock-timeline{margin:13px 0 17px;display:flex;gap:8px}.mock-timeline span{height:5px;background:#e8edf6;border-radius:10px;flex:1}.mock-timeline span:first-child{background:#385bd8}.mock-footer{margin-top:17px;padding:13px 15px;border-radius:10px;background:#f7f9ff;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#748097}.mock-footer strong{color:#1c3058;font-size:12px}.floating-note{position:absolute;right:-22px;bottom:-18px;border:1px solid #e3e9f2;border-radius:12px;padding:13px 16px;background:#fff;box-shadow:0 15px 35px rgba(20,38,80,.1);display:flex;gap:10px;align-items:center;font-size:12px;font-weight:700;color:#344762}.floating-note .icon{color:#2d9a80}
+.stat-strip{border-bottom:1px solid #edf0f5;background:#fff}.stat-strip-inner{max-width:1240px;padding:27px 34px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.stat-item{display:flex;align-items:center;gap:13px;justify-content:center;border-right:1px solid #e9edf3}.stat-item:last-child{border:0}.stat-item strong{font-size:25px;font-weight:800;letter-spacing:-.06em}.stat-item span{color:#7a879a;font-size:12px;font-weight:600}.section-space{padding-top:85px;padding-bottom:85px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:26px;margin-bottom:32px}.section-head h2{font-size:36px;letter-spacing:-.058em;margin-top:9px}.section-head p{color:#78869a;font-size:14px;line-height:1.75;max-width:440px;margin-top:8px}.facility-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.home-facility-card{border:1px solid #e7eaf1;border-radius:16px;background:#fff;overflow:hidden;transition:transform .18s,box-shadow .18s}.home-facility-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.facility-art{height:148px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#edf1fa}.facility-art:before{content:'';width:180px;height:110px;border:1px solid rgba(255,255,255,.85);border-radius:18px;transform:rotate(-19deg);position:absolute;left:-22px;bottom:-48px;box-shadow:0 0 0 32px rgba(255,255,255,.21),0 0 0 74px rgba(255,255,255,.12)}.facility-art.v2{background:#e7f1ed}.facility-art.v3{background:#f0ebf5}.art-icon{position:relative;z-index:1;width:64px;height:64px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);border-radius:19px;display:flex;align-items:center;justify-content:center;color:#455ba5;box-shadow:0 9px 20px rgba(28,49,81,.07)}.facility-art.v2 .art-icon{color:#428c77}.facility-art.v3 .art-icon{color:#80649e}.art-code{position:absolute;top:17px;left:17px;padding:5px 9px;border-radius:6px;background:rgba(255,255,255,.8);font:600 10px 'IBM Plex Mono',monospace;color:#45536a}.facility-card-body{padding:20px 21px 23px}.facility-card-body .meta{font-size:11px;color:var(--primary);font-weight:800;letter-spacing:.05em}.facility-card-body h3{font-size:17px;line-height:1.45;letter-spacing:-.04em;margin:10px 0 16px;min-height:49px}.facility-detail{color:#7b899a;font-size:12px;display:flex;align-items:center;gap:8px;margin-top:8px;line-height:1.4}.section-muted{background:#f8f9fc;border-top:1px solid #edf0f4;border-bottom:1px solid #edf0f4}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{background:#fff;border:1px solid #e9edf3;border-radius:15px;padding:27px}.step-num{width:37px;height:37px;border-radius:10px;background:#edf1ff;color:var(--primary);font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:800}.step h3{font-size:18px;margin-top:25px}.step p{color:#7b8899;font-size:13px;margin-top:10px;line-height:1.7}.cta-band{margin:76px auto 78px;border-radius:24px;background:#172845;color:#fff;padding:48px 55px;display:flex;justify-content:space-between;align-items:center;gap:30px}.cta-band h2{font-size:32px;letter-spacing:-.05em}.cta-band p{font-size:14px;color:#afbcd1;margin-top:9px;line-height:1.7}.cta-band .btn{background:#fff;color:#21365b}.cta-band .btn:hover{background:#e8eeff}
+/* Authentication */
+#authView{background:radial-gradient(circle at 22% 14%,#e9efff 0%,transparent 34%),#f7f9fc;min-height:calc(100vh - 148px);padding:65px 24px}.auth-wrap{max-width:1040px;margin:0 auto}.back-link{background:transparent;border:0;color:#6a7791;font-size:13px;font-weight:650;display:inline-flex;align-items:center;gap:7px;margin:0 0 20px;padding:7px 0}.back-link:hover{color:var(--primary)}.auth-card{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e5e9f1;border-radius:21px;background:#fff;overflow:hidden;box-shadow:0 35px 100px rgba(21,40,77,.085)}.auth-promo{background:var(--navy);color:#fff;padding:52px;min-height:570px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.auth-promo:after{content:'';position:absolute;width:340px;height:340px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-140px;bottom:-144px;box-shadow:0 0 0 56px rgba(255,255,255,.03),0 0 0 105px rgba(255,255,255,.015)}.auth-tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#a6baf2;display:flex;gap:10px;align-items:center;font-weight:750}.auth-promo h2{font-size:39px;line-height:1.15;letter-spacing:-.065em;margin-top:35px;max-width:340px}.auth-promo h2 span{color:#93aaff}.auth-promo p{line-height:1.8;font-size:14px;color:#bac5d9;margin-top:18px;max-width:330px}.auth-promo-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:24px;display:grid;gap:15px;position:relative;z-index:2}.auth-promo-bottom div{display:flex;align-items:center;gap:11px;font-size:12px;color:#d3dcec}.auth-promo-bottom .icon{color:#94adff}.auth-form-area{padding:53px 51px 39px}.auth-form-area .eyebrow{font-size:10px}.auth-form-area h2{font-size:28px;letter-spacing:-.055em;margin:10px 0 8px}.auth-form-area .subtitle{font-size:13px;color:#7c899c;line-height:1.65}.field{display:block;margin-top:20px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:9px;color:#34445e}.field input,.field select,.field textarea,.filter-input,.filter-select{width:100%;border:1px solid #dce3ee;background:#fff;border-radius:10px;min-height:44px;padding:11px 13px;font-size:13px;color:#273853;outline:none;transition:box-shadow .18s,border-color .18s}.field textarea{resize:vertical;min-height:112px;line-height:1.65}.field input:focus,.field select:focus,.field textarea:focus,.filter-input:focus,.filter-select:focus{border-color:#8da4f3;box-shadow:0 0 0 4px rgba(53,88,220,.08)}.field input::placeholder,.field textarea::placeholder,.filter-input::placeholder{color:#a2adbc}.auth-form-area form{margin-top:24px}.auth-form-area form .btn{margin-top:27px;height:47px}.auth-error{margin-top:18px;padding:12px;background:#fff1f2;border:1px solid #fecdd3;border-radius:9px;color:#a33f51;font-size:12px;line-height:1.6}.demo-box{border-top:1px solid #edf0f5;margin-top:32px;padding-top:23px}.demo-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.demo-head strong{font-size:12px}.demo-head small{font-size:10px;color:#96a1b1}.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.demo-user{border:1px solid #e1e7f0;background:#fff;border-radius:10px;padding:12px 10px;text-align:left}.demo-user:hover{border-color:#9eaff7;background:#f7f9ff}.demo-user strong{display:block;font-size:12px}.demo-user span{display:block;font-size:10px;color:#7c89a0;margin-top:5px}.prototype-note{font-size:11px;color:#9ba6b6;line-height:1.6;margin-top:14px}
+/* App workspace */
+#appShell{max-width:1500px;width:100%;margin:auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:30px;padding:30px 34px 75px;align-items:start;flex:1}.sidebar{border:1px solid #e7ebf2;background:#fff;border-radius:16px;overflow:hidden;position:sticky;top:101px;box-shadow:0 8px 35px rgba(20,41,85,.025)}.sidebar-user{padding:24px 20px;border-bottom:1px solid #edf0f5;display:flex;align-items:center;gap:11px}.sidebar-user .avatar{width:42px;height:42px;border-radius:12px}.sidebar-user .role-tag{display:block;color:var(--primary);font-size:10px;font-weight:750;letter-spacing:.055em;text-transform:uppercase}.sidebar-user h3{font-size:13px;margin:5px 0 2px}.sidebar-user p{font-size:10px;color:#8995a7;line-height:1.6}.sidebar-section-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.10em;color:#a0aabd;margin:23px 22px 10px}.sidebar-nav{padding:0 11px 12px;display:grid;gap:3px}.sidebar-nav button{appearance:none;background:transparent;border:0;color:#687790;font-size:12px;font-weight:700;text-align:left;border-radius:9px;padding:12px 13px;min-height:44px;display:flex;align-items:center;gap:12px;width:100%;transition:background .2s,color .2s}.sidebar-nav button svg{color:#8d9aae}.sidebar-nav button:hover{background:#f6f8fd;color:#32466c}.sidebar-nav button.active{background:#edf1ff!important;color:#3152cc!important}.sidebar-nav button.active svg{color:#3152cc!important}.nav-count{margin-left:auto;min-width:21px;text-align:center;border-radius:6px;background:#eef0f5;color:#7b8aa1;font-size:10px;font-weight:800;padding:3px 5px}.sidebar-nav button.active .nav-count{background:#dce5ff;color:#3152cc}.sidebar-lower{border-top:1px solid #edf0f5;margin-top:6px;padding:18px 19px 21px}.sidebar-lower p{font-size:11px;color:#9aa4b4;line-height:1.7;margin-bottom:13px}.sidebar-lower button{width:100%;font-size:11px;border:1px solid #e2e7f0;background:#fff;padding:9px;border-radius:8px;color:#738198;font-weight:700}.sidebar-lower button:hover{background:#f8faff;color:#3854a8}.workspace{min-width:0}.workspace-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 25px}.breadcrumb{font-size:12px;color:#9aa6b7;font-weight:650;display:flex;align-items:center;gap:10px}.breadcrumb b{color:#4d5b73;font-weight:700}.today-pill{display:flex;gap:7px;align-items:center;padding:9px 12px;background:#fff;border:1px solid var(--border);border-radius:9px;color:#7d8aa0;font-size:11px;font-weight:700}.page-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:27px}.page-title{font-size:34px;font-weight:750;letter-spacing:-.065em;line-height:1.17}.page-desc{font-size:13px;color:#8190a2;line-height:1.6;margin-top:8px}.page-header .btn{flex:none}.workspace-pane{display:grid;gap:23px}.dashboard-hero{border-radius:17px;background:#172847;padding:30px 34px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative}.dashboard-hero:after{content:'';position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.1);right:-85px;top:-145px;box-shadow:0 0 0 48px rgba(255,255,255,.03),0 0 0 100px rgba(255,255,255,.018)}.dashboard-hero .eyebrow{color:#a4b8ff;font-size:10px}.dashboard-hero h2{font-size:25px;letter-spacing:-.058em;margin-top:9px}.dashboard-hero p{color:#b8c5d9;font-size:12px;margin-top:9px;line-height:1.65;max-width:530px}.dashboard-hero .btn{position:relative;z-index:2;background:#fff;color:#1c3260;border:0}.dashboard-hero .btn:hover{background:#e9efff}.metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.metric-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:21px 22px;min-height:146px}.metric-top{display:flex;align-items:center;justify-content:space-between;gap:5px}.metric-label{color:#7e8b9d;font-size:11px;font-weight:700}.metric-icon{width:33px;height:33px;border-radius:9px;background:#eef2ff;display:flex;align-items:center;justify-content:center;color:#4b68dc}.metric-card:nth-child(2) .metric-icon{background:#fff5e7;color:#c88d34}.metric-card:nth-child(3) .metric-icon{background:#eaf8f1;color:#21896d}.metric-card:nth-child(4) .metric-icon{background:#fff0f0;color:#cf7076}.metric-number{font-size:34px;font-weight:750;letter-spacing:-.075em;line-height:1;margin-top:18px}.metric-help{font-size:10px;color:#a0abb9;margin-top:11px}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(300px,1fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:15px;overflow:hidden}.panel-header{padding:22px 24px;border-bottom:1px solid #edf0f5;display:flex;align-items:center;justify-content:space-between;gap:14px}.panel-header h3{font-size:15px;font-weight:750;letter-spacing:-.035em}.panel-header p{font-size:11px;color:#9aa6b7;margin-top:5px}.inline-link{background:none;border:0;display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-size:11px;font-weight:800;padding:5px 0}.inline-link:hover{text-decoration:underline}.recent-list{padding:0 24px}.recent-item{display:flex;align-items:center;gap:13px;padding:17px 0;border-bottom:1px solid #f0f2f6}.recent-item:last-child{border:0}.recent-icon{display:flex;align-items:center;justify-content:center;flex:none;width:41px;height:41px;background:#f3f6fc;color:#667ca2;border-radius:11px}.recent-main{min-width:0;flex:1}.recent-main strong{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:750}.recent-main small{font-size:10px;color:#8996a8;margin-top:6px;display:block;line-height:1.4}.recent-action{border:1px solid #e5eaf1;background:#fff;border-radius:8px;min-width:29px;min-height:29px;display:flex;align-items:center;justify-content:center;color:#8996aa;flex:none}.recent-action:hover{background:#edf1ff;color:var(--primary)}.panel-body{padding:23px 25px}.status-line{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-bottom:11px}.status-line span{color:#8591a3}.status-line b{color:#25364f}.progress-track{height:8px;border-radius:100px;background:#eef1f6;overflow:hidden;margin-bottom:20px}.progress-fill{height:100%;border-radius:100px;transition:width .35s ease}.progress-fill.pending{background:#e6b45c}.progress-fill.approved{background:#49aa8e}.progress-fill.rejected{background:#dd8388}.overview-foot{border-top:1px solid #f0f2f6;padding-top:15px;color:#98a4b4;font-size:11px;line-height:1.7}.empty-state{padding:36px 18px;text-align:center;color:#95a1b1;font-size:12px}.tip-panel{border:1px solid #e5eaf2;background:#f7f9ff;padding:20px 24px;border-radius:14px}.tip-panel h4{font-size:13px}.tip-panel p{font-size:11px;color:#7e8da4;line-height:1.8;margin-top:8px}
+/* Booking / approval workspaces */
+.record-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.mini-stat{padding:16px 18px;background:#fff;border:1px solid var(--border);border-radius:12px}.mini-stat span{font-size:10px;color:#8290a2;font-weight:750}.mini-stat strong{display:block;font-size:26px;margin-top:9px;letter-spacing:-.06em}.booking-layout{display:grid;grid-template-columns:minmax(310px,.85fr) minmax(0,1.8fr);gap:18px;align-items:start}.form-card{background:#fff;border:1px solid var(--border);border-radius:15px;overflow:hidden}.form-card-header{padding:22px 24px;border-bottom:1px solid #edf0f5;display:flex;align-items:center;justify-content:space-between;gap:10px}.form-card-header h2{font-size:16px}.form-card-header p{font-size:11px;color:#8e9aae;margin-top:5px;line-height:1.55}.form-badge{font-size:10px;font-weight:800;border-radius:6px;background:var(--primary-tint);color:var(--primary);padding:6px 8px;white-space:nowrap}.booking-form{padding:5px 24px 25px}.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field-helper{font-size:10px;color:#9ba7b7;margin-top:8px;line-height:1.6}.form-buttons{display:flex;gap:9px;margin-top:21px}.form-buttons .btn-primary{flex:1}.form-note{border-top:1px solid #edf0f5;background:#fbfcfe;padding:15px 24px;color:#8c99a8;font-size:11px;line-height:1.65}.table-panel{min-width:0;background:#fff;border:1px solid var(--border);border-radius:15px;overflow:hidden}.table-heading{padding:22px 23px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #edf0f5}.table-heading h2{font-size:16px;letter-spacing:-.03em}.table-heading p{color:#98a4b3;font-size:11px;margin-top:5px;line-height:1.55}.table-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.filter-input{max-width:220px;min-height:37px;font-size:11px;padding:9px 11px}.filter-select{width:auto;max-width:175px;min-height:37px;font-size:11px;padding:9px 10px}.table-scroll{overflow-x:auto;width:100%}.data-table{width:100%;border-collapse:collapse;text-align:left;min-width:690px}.data-table th{background:#fafbfe;border-bottom:1px solid #edf0f5;color:#8a97aa;text-transform:uppercase;letter-spacing:.075em;font-size:10px;font-weight:800;text-align:left;padding:15px 16px;white-space:nowrap}.data-table th:last-child{text-align:right}.data-table td{border-bottom:1px solid #eef1f6;padding:15px 16px;font-size:12px;vertical-align:middle}.data-table tr:last-child td{border-bottom:0}.data-table tbody tr:hover{background:#fbfcff}.data-table td .text-slate-900{color:#263751!important}.data-table td .text-slate-500,.data-table td .text-slate-400{color:#8b97aa!important}.data-table td button{border-radius:7px!important;padding:7px 9px!important;font-size:10px!important;font-weight:800!important;line-height:1.2;white-space:nowrap}.data-table td button:hover{filter:brightness(.96)}.data-table td .bg-slate-100{background:#f2f5fa}.data-table td .bg-emerald-700{background:#278d73;color:#fff}.data-table .font-mono-code{font-size:11px}.data-table td .inline-flex{display:inline-flex;align-items:center;gap:5px}.data-table td .whitespace-nowrap{white-space:nowrap}.data-table td .line-clamp-1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#facilityCatalogGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:23px}.catalog-card{background:#fff;border:1px solid #e7ebf2;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px}.catalog-card:hover{border-color:#c2cef3;box-shadow:0 7px 25px rgba(27,52,88,.05)}.catalog-tag{color:var(--primary);font-size:10px;font-weight:800;letter-spacing:.07em}.catalog-card h3{font-size:14px;line-height:1.45;margin:12px 0 11px}.catalog-card p{font-size:11px;color:#8694a7;line-height:1.65}.catalog-card-bottom{border-top:1px solid #edf0f5;padding-top:13px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;color:#8592a5}.rules-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:23px}.rules-box{border:1px solid #e7ebf2;border-radius:12px;padding:25px}.rules-box h3{font-size:14px;margin-bottom:20px}.rules-box ul{margin:0;padding:0 0 0 18px;display:grid;gap:13px}.rules-box li{color:#6e7d92;font-size:12px;line-height:1.65}.rules-box li strong{color:#28384e}.rules-note{margin:0 23px 23px;padding:13px 15px;background:#f6f8fc;border-radius:9px;color:#7c8a9d;font-size:11px;line-height:1.65}
+#globalToast{border-radius:10px;border:1px solid #b8e0cf;padding:13px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#effaf5;color:#256e57;font-size:12px;font-weight:700;margin-bottom:18px}#globalToast.bg-rose-50{background:#fff1f2;border-color:#fecdd3;color:#ac5263}#globalToast.bg-slate-100{background:#f1f4f8;border-color:#dce3ee;color:#52617a}#globalToast .w-2.h-2{height:7px;width:7px;display:inline-block;margin-right:8px;border-radius:50%;background:currentColor}#globalToast button{color:inherit;border:0;background:none;text-decoration:underline;font-size:11px;font-weight:700}#globalToast>div{display:flex;align-items:center}
+#recordModal{background:rgba(15,29,53,.6)!important;backdrop-filter:blur(4px);position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:16px}#recordModal>div{border-radius:16px;max-height:92vh;overflow:hidden;box-shadow:0 25px 75px rgba(7,21,46,.23)}#recordModal .bg-slate-900{background:var(--navy)!important}#recordModal .text-amber-400{color:#b0c6ff!important}#recordModal .bg-slate-50{background:#f8fafd}#recordModal .rounded{border-radius:9px}#recordModal button{border-radius:8px}#recordModal .flex{display:flex}#recordModal .items-center{align-items:center}#recordModal .justify-between{justify-content:space-between}#recordModal .shrink-0{flex-shrink:0}#recordModal .space-x-3>*+*{margin-left:12px}#recordModal .space-x-2>*+*{margin-left:8px}#recordModal .space-y-3\.5>*+*{margin-top:14px}#recordModal .grid{display:grid}#recordModal .grid-cols-2{grid-template-columns:repeat(2,1fr)}#recordModal .gap-4{gap:16px}#recordModal .overflow-y-auto{overflow-y:auto}#recordModal .flex-1{flex:1}#recordModal .w-full{width:100%}#recordModal .max-w-xl{max-width:576px}#recordModal .p-5{padding:20px}#recordModal .px-5{padding-left:20px;padding-right:20px}#recordModal .py-4{padding-top:16px;padding-bottom:16px}#recordModal .px-4{padding-left:16px;padding-right:16px}#recordModal .py-1\.5{padding-top:6px;padding-bottom:6px}#recordModal .px-3\.5{padding-left:14px;padding-right:14px}#recordModal .border{border:1px solid #e1e6ef}#recordModal .border-b{border-bottom:1px solid #e5e9f1}#recordModal .border-t{border-top:1px solid #e5e9f1}#recordModal .bg-white{background:#fff}#recordModal .text-xs{font-size:12px}#recordModal .text-sm{font-size:14px}#recordModal .text-slate-500{color:#7a879a}#recordModal .text-slate-900{color:#1d2c46}#recordModal .text-slate-800{color:#3f506c}#recordModal .font-semibold{font-weight:700}#recordModal .font-bold{font-weight:800}
+footer.no-print{border-top:1px solid #edf0f4;background:#fff;padding:24px 34px;color:#99a5b4;font-size:11px}footer.no-print>div{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:20px;line-height:1.6}
+@media(max-width:1200px){.booking-layout{grid-template-columns:minmax(285px,.9fr) minmax(0,1.4fr)}.table-heading{align-items:flex-start;flex-direction:column}.dashboard-grid{grid-template-columns:1.2fr 1fr}.hero-layout{gap:35px}.hero-copy h1{font-size:58px}}
+@media(max-width:1000px){.topbar-inner{padding:0 23px}#appShell{grid-template-columns:1fr;padding:22px 24px 60px;gap:18px}.sidebar{position:static}.sidebar-user,.sidebar-section-label,.sidebar-lower{display:none}.sidebar-nav{display:flex;overflow-x:auto;padding:10px}.sidebar-nav button{width:auto;min-width:max-content}.sidebar-nav .nav-count{margin-left:4px}.hero-layout{gap:28px}.hero-copy h1{font-size:51px}.home-wrap{padding-left:25px;padding-right:25px}.facility-cards{gap:12px}#facilityCatalogGrid{grid-template-columns:repeat(2,1fr)}.booking-layout{grid-template-columns:1fr}.dashboard-grid{grid-template-columns:1fr}.form-card{max-width:none}}
+@media(max-width:700px){.topbar{height:67px}.topbar-inner{padding:0 17px}.brand-mark{width:36px;height:36px;border-radius:10px;font-size:21px}.brand-copy strong{font-size:12px}.brand-copy span{font-size:10px}.topbar-nav{display:none}.header-public .btn-outline{display:none}.identity-pill>div:not(.avatar){display:none}.topbar-logged{gap:8px}.topbar-right{margin-left:auto}.topbar-right .btn{padding:8px 10px;min-height:37px}.hero{padding:55px 0 52px}.hero-layout{grid-template-columns:1fr;gap:50px}.hero-copy h1{font-size:clamp(42px,11vw,55px)}.hero-copy .lede{font-size:14px}.mock-window{max-width:480px;margin:auto}.floating-note{right:0}.stat-strip-inner{gap:8px;padding:21px 12px}.stat-item{gap:6px;flex-direction:column;text-align:center}.stat-item strong{font-size:22px}.stat-item span{font-size:10px}.section-space{padding-top:57px;padding-bottom:57px}.section-head{align-items:start;flex-direction:column}.section-head h2{font-size:30px}.facility-cards,.steps{grid-template-columns:1fr}.facility-art{height:130px}.cta-band{padding:35px 24px;margin-top:49px;margin-bottom:49px;align-items:flex-start;flex-direction:column}.cta-band h2{font-size:29px}.auth-card{grid-template-columns:1fr}.auth-promo{min-height:0;padding:30px}.auth-promo h2{font-size:28px;margin-top:18px}.auth-promo p{font-size:12px;margin-top:12px}.auth-promo-bottom{display:none}.auth-form-area{padding:32px 25px}.demo-grid{gap:6px}#authView{padding:25px 13px 50px}.metrics-grid,.record-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.page-header{align-items:flex-start;flex-direction:column}.page-title{font-size:29px}.dashboard-hero{padding:26px;align-items:flex-start;flex-direction:column}.dashboard-hero h2{font-size:23px}.workspace-topline{margin-bottom:20px}#appShell{padding:16px 13px 48px}.metric-card{padding:17px;min-height:125px}.metric-number{font-size:29px}.form-row{grid-template-columns:1fr}.table-heading,.panel-header{padding:19px 17px}.table-filters{width:100%}.filter-input{max-width:none;flex:1;min-width:180px}.recent-list{padding:0 17px}#facilityCatalogGrid,.rules-grid{grid-template-columns:1fr;padding:16px}.rules-note{margin:0 16px 16px}footer.no-print>div{flex-direction:column}}
+@media print{.no-print,.topbar,#homeView,#authView,#appShell,footer{display:none!important}body{background:#fff!important}#printableSlip{display:block!important;position:static!important;visibility:visible!important;width:100%!important;padding:8px!important;color:#111;background:#fff!important;font-family:'DM Sans',sans-serif!important}@page{size:A4;margin:10mm}}
+#printableSlip{display:none}
+
+#globalHeader.logged-in .topbar-right{margin-left:auto}
+span.inline-flex{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:800;border:1px solid transparent}
+span.inline-flex.bg-amber-50{background:#fff7e9;color:#ab7829;border-color:#f9e9c9}
+span.inline-flex.bg-emerald-50{background:#eaf8f1;color:#268468;border-color:#d4efe2}
+span.inline-flex.bg-rose-50{background:#fff0f1;color:#b45e66;border-color:#f9dcdf}
+span.inline-flex span.w-1\.5{width:6px;height:6px;border-radius:50%;margin-right:3px}
+span.inline-flex .bg-amber-500{background:#dda852}
+span.inline-flex .bg-emerald-600{background:#329f7b}
+span.inline-flex .bg-rose-600{background:#dc747e}
+@media print{#printableSlip{display:block!important}}
+
+/* V4 — Calendar & availability experience */
+.calendar-page{display:grid;gap:22px}
+.calendar-toolbar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:17px}
+.calendar-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.calendar-filter{display:flex;flex-direction:column;gap:7px;min-width:180px}
+.calendar-filter label{font-size:11px;letter-spacing:.025em;font-weight:800;color:#6f7e95}
+.calendar-filter select{height:43px;min-width:175px;max-width:300px;border-radius:10px;border:1px solid #e0e6ef;padding:0 34px 0 13px;background:#fff;color:#293b56;font-size:12px;font-weight:600}
+.cal-shell{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(295px,.86fr);gap:20px;align-items:start}
+.cal-card{border:1px solid var(--border);border-radius:17px;background:#fff;overflow:hidden;box-shadow:0 8px 22px rgba(40,60,95,.026)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid #edf0f6;gap:12px}
+.cal-head h2{font-size:19px;letter-spacing:-.055em;font-weight:800}.cal-head p{font-size:12px;color:#8995a6;margin-top:4px}
+.cal-month-actions{display:flex;align-items:center;gap:7px}
+.cal-nav{height:36px;width:36px;border:1px solid #e5e9f1;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#51617e;background:#fff;font-size:21px;line-height:1}
+.cal-nav:hover,.cal-today:hover{background:#f4f7ff;border-color:#becbf7}
+.cal-today{height:36px;border:1px solid #e5e9f1;border-radius:9px;background:#fff;font-size:12px;font-weight:700;color:#3f5271;padding:0 11px}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:16px 18px 6px;gap:5px}
+.cal-weekdays span{text-align:center;font-size:10px;color:#98a4b5;text-transform:uppercase;font-weight:800;letter-spacing:.065em}
+.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:0 18px 18px}
+.cal-day{border:1px solid transparent;border-radius:11px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:5px;justify-content:space-between;min-height:82px;padding:11px 8px;transition:background .16s,border-color .16s;min-width:0;color:#33435e}
+.cal-day:hover{background:#f3f6ff;border-color:#e0e8fe}.cal-day.is-selected{background:#edf1ff;border-color:#6684ef;box-shadow:inset 0 0 0 1px #6684ef}.cal-day.is-today .cal-number{background:#344fcd;color:white;padding:3px 6px;margin-left:-6px;border-radius:6px}.cal-day.is-other{opacity:.34}.cal-day.is-past:not(.is-selected){color:#a6aebd}.cal-number{align-self:start;font-size:12px;font-weight:750}.cal-day-count{font-size:10px;color:#7f8eaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cal-dot-row{display:flex;gap:3px;align-items:center;min-height:5px}.cal-dot{width:6px;height:6px;border-radius:50%;background:#d6e4dc}.cal-dot.booked{background:#ee9596}.cal-dot.pending{background:#edc376}.cal-dot.available{background:#7bb8a2}
+.cal-foot{border-top:1px solid #edf0f6;padding:15px 22px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.cal-key{display:inline-flex;align-items:center;gap:7px;color:#6f7d93;font-size:11px;font-weight:650}.cal-key i{width:9px;height:9px;border-radius:3px;display:block;background:#b5bdce}.cal-key.available i{background:#2f9678}.cal-key.booked i{background:#d96769}.cal-key.pending i{background:#d8a03d}
+.cal-day-panel{display:flex;flex-direction:column}
+.cal-selected-date{font-size:19px;font-weight:800;letter-spacing:-.045em}.cal-subtitle{font-size:12px;color:#8591a5;margin-top:5px;line-height:1.55}
+.cal-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 20px;border-bottom:1px solid #edf0f6}
+.cal-summary-card{background:#f7f9fc;border:1px solid #edf0f5;border-radius:11px;padding:12px 9px;display:flex;flex-direction:column;gap:4px}
+.cal-summary-card strong{font-size:22px;font-weight:800;letter-spacing:-.06em}.cal-summary-card span{font-size:10px;color:#7b889e;font-weight:700}
+.cal-summary-card.free strong{color:#268a70}.cal-summary-card.booked strong{color:#c85c61}.cal-summary-card.pending strong{color:#bf8827}
+.cal-day-list{max-height:520px;overflow:auto;padding:12px 19px 20px}
+.cal-room{border-bottom:1px solid #eef1f6;padding:15px 1px 17px}.cal-room:last-child{border:0}.cal-room-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}.cal-room-title{font-size:12px;font-weight:800;line-height:1.45;color:#243754}.cal-room-code{font-size:10px;color:#8996a8;margin-top:4px}.cal-room-kpi{color:#8190a4;font-size:10px;white-space:nowrap}
+.cal-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.cal-slot{padding:10px;border-radius:9px;min-height:63px;text-align:left;border:1px solid #e6eaf2;display:flex;flex-direction:column;gap:5px;transition:transform .15s,border-color .15s;min-width:0}.cal-slot time{font-size:11px;font-weight:800;color:#35445a}.cal-slot small{font-size:10px;font-weight:700}.cal-slot.available{background:#f2faf6;border-color:#d3eadf}.cal-slot.available small{color:#258b6e}.cal-slot.available:hover{border-color:#329673;transform:translateY(-1px)}.cal-slot.booked{background:#fdf2f2;border-color:#f2dcdd}.cal-slot.booked small{color:#bc535c}.cal-slot.pending{background:#fffaee;border-color:#f5e9ce}.cal-slot.pending small{color:#b1822f}.cal-slot:disabled{cursor:default;opacity:1}.cal-slot.booked:hover,.cal-slot.pending:hover{transform:none}
+.cal-notice{background:#f6f8fd;border-top:1px solid #e9edf6;padding:15px 22px;color:#6e7f98;font-size:11px;line-height:1.65}
+.availability-teaser{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 25px;background:linear-gradient(115deg,#fff 20%,#f6f8ff)}.availability-teaser h3{font-size:18px;font-weight:800;letter-spacing:-.045em}.availability-teaser p{font-size:12px;color:#8090a7;line-height:1.6;margin-top:5px;max-width:430px}.availability-teaser-metrics{display:flex;gap:22px;align-items:center}.availability-teaser-metrics div{display:flex;flex-direction:column;gap:4px}.availability-teaser-metrics strong{font-size:22px;color:#2a426e;font-weight:800}.availability-teaser-metrics span{font-size:10px;color:#8896aa;white-space:nowrap}
+.form-availability-hint{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:11px 12px;border-radius:10px;background:#f5f7fd;border:1px solid #e8ecf7;font-size:11px;line-height:1.55;color:#687a95;margin-top:-3px}.form-availability-hint.warning{background:#fff6ed;border-color:#f1ddc0;color:#a87427}.form-availability-hint.positive{background:#f0faf6;border-color:#d9ece3;color:#28765e}.form-calendar-link{white-space:nowrap;background:none;border:0;color:#3659d4;font-size:11px;font-weight:800;padding:0;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:1250px){.cal-shell{grid-template-columns:1fr}.cal-day-list{max-height:none}.cal-slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.calendar-filters,.calendar-filter,.calendar-filter select{width:100%;max-width:none}.cal-shell{gap:13px}.cal-head{padding:17px 15px}.cal-head h2{font-size:17px}.cal-weekdays{padding:10px 8px 5px;gap:1px}.cal-days{padding:0 8px 12px;gap:2px}.cal-day{min-height:64px;padding:7px 3px;border-radius:7px;gap:3px}.cal-number{font-size:11px}.cal-day-count{font-size:9px}.cal-dot{width:4px;height:4px}.cal-foot{padding:13px 12px;gap:10px}.cal-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.cal-day-list{padding:8px 12px 15px}.cal-summary{padding:13px 12px}.cal-summary-card strong{font-size:19px}.cal-room-top{align-items:flex-start}.availability-teaser{flex-direction:column;align-items:start;padding:20px}.availability-teaser-metrics{gap:24px;flex-wrap:wrap}.availability-teaser .btn{width:100%}}
+@media(max-width:390px){.cal-day{min-height:59px}.cal-day-count{font-size:8px}.cal-head h2{font-size:15px}.cal-nav{width:31px;height:31px}.cal-today{height:31px;font-size:11px}}
+</style>
+</head>
+<body style="min-height:100vh;display:flex;flex-direction:column">
+
+<svg class="symbol-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></symbol>
+ <symbol id="icon-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 8h1M14 8h1M8 12h1M14 12h1"/></symbol>
+ <symbol id="icon-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M9 13h6M9 17h6"/></symbol>
+ <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+ <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+ <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM17 10a4 4 0 0 1 0-8M21 20v-2a4 4 0 0 0-3-3.87"/></symbol>
+ <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="icon-log-out" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></symbol>
+ <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/></symbol>
+ <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ </svg>
+
+<header class="topbar no-print" id="globalHeader">
+ <div class="topbar-inner">
+  <a class="brand" href="#home" onclick="event.preventDefault();navigateBrand()" aria-label="UPSI Facilities home"><div class="brand-mark">U<b>.</b></div><div class="brand-copy"><strong>UPSI Facilities</strong><span>Faculty booking portal</span></div></a>
+  <nav class="topbar-nav" id="publicNav" aria-label="Primary"><a href="#home" onclick="event.preventDefault();showPublicView('HOME')" class="active">Home</a><a href="#facilities" onclick="showPublicView('HOME')">Facilities</a><a href="#how-it-works" onclick="showPublicView('HOME')">How it works</a></nav>
+  <div class="topbar-right"><div class="header-public" id="publicHeaderActions"><button type="button" class="btn btn-outline btn-sm" onclick="showPublicView('LOGIN')">Sign in</button><button type="button" class="btn btn-primary btn-sm" onclick="showPublicView('LOGIN')">Booking portal <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+   <div id="topSessionBar" class="topbar-logged hidden"><div class="identity-pill"><div class="avatar" id="headerAvatar">UP</div><div><strong id="headerUserName"></strong><span id="headerUserMeta"></span></div></div><button type="button" class="btn btn-outline btn-sm" onclick="logout()"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-log-out"/></svg> <span class="logout-word">Log out</span></button></div>
+  </div>
+ </div>
+</header>
+
+<div id="homeView" class="no-print">
+ <section class="hero" id="home"><div class="home-wrap hero-layout">
+  <div class="hero-copy"><div class="eyebrow">UNIVERSITI PENDIDIKAN SULTAN IDRIS <span style="color:#a9b8ca;margin:0 9px">/</span> FFBS</div><h1>Better spaces.<br><span>Better learning.</span></h1><p class="lede">One simple place to request faculty laboratories, teaching spaces, and meeting rooms across UPSI campuses. Less paperwork, more time for what matters.</p><div class="hero-ctas"><button class="btn btn-primary" onclick="showPublicView('LOGIN')">Book a facility <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#icon-arrow"/></svg></button><a class="btn btn-outline" href="#facilities">Explore facilities <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-chevron"/></svg></a></div><div class="hero-trust"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#icon-shield"/></svg> Designed for UPSI faculty users &amp; administrators</div></div>
+  <div class="hero-visual"><div class="mock-background"></div><div class="mock-window"><div class="mock-top"><strong style="display:flex;align-items:center;gap:8px"><span style="width:21px;height:21px;border-radius:6px;background:#172847;color:white;display:inline-flex;align-items:center;justify-content:center;font-weight:800">U</span> Booking workspace</strong><div class="dots"><i></i><i></i><i></i></div></div><div class="mock-content"><div class="mock-header"><div><span class="eyebrow" style="font-size:9px">SEAMLESS WORKFLOW</span><h3>New facility request</h3></div><span class="mock-chip">Ready to submit</span></div><div class="mock-card"><div class="mock-card-icon"><svg class="icon" width="21" height="21" aria-hidden="true"><use href="#icon-building"/></svg></div><div style="flex:1"><strong>Software Engineering Lab</strong><span>FSKIK · Campus Sultan Azlan Shah</span></div><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg></div><div class="mock-card"><div class="mock-card-icon"><svg class="icon" width="21" height="21" aria-hidden="true"><use href="#icon-calendar"/></svg></div><div style="flex:1"><strong>Choose a date and time</strong><span>Set the schedule for your request</span></div><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-chevron"/></svg></div><div class="mock-timeline"><span></span><span></span><span></span></div><div class="mock-footer"><span>Approval workflow preview</span><strong>Submit request <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#icon-arrow"/></svg></strong></div></div></div><div class="floating-note"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg> Simple. Organised. Transparent.</div></div>
+ </div></section>
+ <div class="stat-strip"><div class="stat-strip-inner"><div class="stat-item"><strong>09</strong><span>Faculty facilities</span></div><div class="stat-item"><strong>06</strong><span>Participating faculties</span></div><div class="stat-item"><strong>02</strong><span>UPSI campuses</span></div></div></div>
+ <section class="home-wrap section-space" id="facilities"><div class="section-head"><div><div class="eyebrow">DISCOVER YOUR SPACE</div><h2>Facilities that fit your work.</h2><p>From engineering labs to collaborative meeting rooms, find spaces designed for teaching, research, and teamwork.</p></div><button class="btn btn-outline" onclick="showPublicView('LOGIN')">Browse full directory <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div><div class="facility-cards" id="homeFacilityCards"></div></section>
+ <section class="section-muted section-space" id="how-it-works"><div class="home-wrap"><div class="section-head"><div><div class="eyebrow">HOW IT WORKS</div><h2>Three steps. One smooth process.</h2><p>Everything you need to request a facility and follow its approval status, all in one place.</p></div></div><div class="steps"><article class="step"><div class="step-num">01</div><h3>Choose your space</h3><p>Browse the facility directory and select a laboratory, teaching room, or meeting space.</p></article><article class="step"><div class="step-num">02</div><h3>Submit a request</h3><p>Select a date and time slot, then describe the purpose of your booking.</p></article><article class="step"><div class="step-num">03</div><h3>Track the outcome</h3><p>Monitor Pending, Approved, and Rejected requests directly from your dashboard.</p></article></div></div></section>
+ <section class="home-wrap"><div class="cta-band"><div><h2>Your next booking starts here.</h2><p>Access the faculty portal and manage your requests in one place.</p></div><button class="btn" onclick="showPublicView('LOGIN')">Get started <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div></section>
+</div>
+
+<section id="authView" class="hidden no-print"><div class="auth-wrap"><button type="button" class="back-link" onclick="showPublicView('HOME')"><svg class="icon" width="15" height="15" aria-hidden="true"><use href="#icon-chevron"/></svg> Back to homepage</button><div class="auth-card"><div class="auth-promo"><div><div class="auth-tag"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-spark"/></svg> UPSI / FACULTY BOOKING</div><h2>Spaces for great ideas<span>.</span></h2><p>Secure access to facility requisitions, your booking history, and administrative decisions.</p></div><div class="auth-promo-bottom"><div><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-shield"/></svg> Role-based portal access</div><div><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-calendar"/></svg> Track every booking request</div><div><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg> Clear approval workflow</div></div></div><div class="auth-form-area"><div class="eyebrow">WELCOME BACK</div><h2>Sign in to your account</h2><p class="subtitle">Enter your authorised UPSI demo credentials to access the faculty portal.</p><div id="loginErrorAlert" class="auth-error hidden" role="alert"></div><form onsubmit="handleLogin(event)"><div class="field"><label for="loginUsername">Username / Staff ID</label><input type="text" id="loginUsername" autocomplete="username" placeholder="Enter your username" required></div><div class="field"><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password" required></div><button class="btn btn-primary btn-block" type="submit">Sign in <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#icon-arrow"/></svg></button></form><div class="demo-box"><div class="demo-head"><strong>Try a demo account</strong><small>One-click access</small></div><div class="demo-grid"><button class="demo-user" onclick="quickAuthenticate('haikal','user123')"><strong>Haikal</strong><span>User · FSKIK</span></button><button class="demo-user" onclick="quickAuthenticate('aikman','user123')"><strong>Aikman</strong><span>User · FPM</span></button><button class="demo-user" onclick="quickAuthenticate('admin','admin123')"><strong>En. Razak</strong><span>Administrator</span></button></div><p class="prototype-note">Educational prototype for DES3083 (RAD). Demo accounts and data are stored in the browser; this is not production authentication.</p></div></div></div></div></section>
+
+<div id="appShell" class="hidden no-print">
+<aside class="sidebar" aria-label="Workspace sidebar"><div class="sidebar-user"><div class="avatar" id="sidebarAvatar">UP</div><div style="min-width:0"><span class="role-tag" id="sidebarRoleTag">Faculty user</span><h3 id="sidebarUserName"></h3><p id="sidebarUserDept"></p></div></div><p class="sidebar-section-label">WORKSPACE</p><nav class="sidebar-nav" aria-label="Workspace navigation"><button id="navTabDashboard" class="active" type="button" onclick="switchTab('DASHBOARD')"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-grid"/></svg> Overview</button><button id="navTabBookings" type="button" onclick="switchTab('BOOKINGS')"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-calendar"/></svg> <span id="navTabBookingsLabel">My bookings</span><span class="nav-count" id="navTabBookingsCount">0</span></button><button id="navTabCalendar" type="button" onclick="switchTab('CALENDAR')" aria-label="Facility availability calendar"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-calendar"/></svg> Availability calendar</button><button id="navTabCatalog" type="button" onclick="switchTab('CATALOG')"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-building"/></svg> Facility directory</button><button id="navTabRules" type="button" onclick="switchTab('RULES')"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-file"/></svg> Policies &amp; rules</button></nav><div class="sidebar-lower"><p>DES3083 • Group 5 (RAD)<br>Faculty Facility Booking System</p><button type="button" onclick="resetSeedDataset()">Restore demo data</button></div></aside><main class="workspace"><div class="workspace-topline"><div class="breadcrumb">UPSI Facilities <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#icon-chevron"/></svg> <b id="activeBreadcrumb">Overview</b></div><div class="today-pill"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-calendar"/></svg> <span id="workspaceDate"></span></div></div><div id="globalToast" class="hidden" role="status"><div><span id="globalToastDot" class="w-2 h-2"></span><span id="globalToastText"></span></div><button type="button" onclick="hideToast()">Dismiss</button></div>
+<div id="dashboardTab" class="workspace-pane"><div class="dashboard-hero"><div><div class="eyebrow">YOUR WORKSPACE AT A GLANCE</div><h2 id="dashGreetingName">Welcome back.</h2><p id="dashIntro">Review your booking activity, requests, and decisions in one place.</p></div><button type="button" class="btn" id="dashPrimaryAction" onclick="dashboardPrimaryAction()"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-plus"/></svg> New booking</button></div><div class="metrics-grid"><article class="metric-card"><div class="metric-top"><span class="metric-label">Total bookings</span><div class="metric-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#icon-file"/></svg></div></div><div class="metric-number" id="dStatTotal">0</div><div class="metric-help">All requests in scope</div></article><article class="metric-card"><div class="metric-top"><span class="metric-label">Pending review</span><div class="metric-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#icon-clock"/></svg></div></div><div class="metric-number" id="dStatPending">0</div><div class="metric-help">Awaiting a decision</div></article><article class="metric-card"><div class="metric-top"><span class="metric-label">Approved</span><div class="metric-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#icon-check"/></svg></div></div><div class="metric-number" id="dStatApproved">0</div><div class="metric-help">Finalised successfully</div></article><article class="metric-card"><div class="metric-top"><span class="metric-label">Rejected</span><div class="metric-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#icon-shield"/></svg></div></div><div class="metric-number" id="dStatRejected">0</div><div class="metric-help">Finalised requests</div></article></div><div class="dashboard-grid"><section class="panel"><div class="panel-header"><div><h3>Recent requests</h3><p id="recentSubtext">Your latest booking activity</p></div><button class="inline-link" onclick="switchTab('BOOKINGS')">View all <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div><div id="dashRecentList" class="recent-list"></div></section><div style="display:grid;gap:18px"><section class="panel"><div class="panel-header"><div><h3>Request status</h3><p>Breakdown of booking decisions</p></div><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#icon-grid"/></svg></div><div class="panel-body"><div class="status-line"><span>Pending</span><b id="dBreakPending">0</b></div><div class="progress-track"><div class="progress-fill pending" id="dBarPending" style="width:0%"></div></div><div class="status-line"><span>Approved</span><b id="dBreakApproved">0</b></div><div class="progress-track"><div class="progress-fill approved" id="dBarApproved" style="width:0%"></div></div><div class="status-line"><span>Rejected</span><b id="dBreakRejected">0</b></div><div class="progress-track"><div class="progress-fill rejected" id="dBarRejected" style="width:0%"></div></div><div class="overview-foot">Statuses update automatically when bookings are created, changed, or reviewed.</div></div></section><div class="tip-panel"><h4>Looking for a facility?</h4><p>Browse the spaces and check their locations, capacity, and equipment.</p><button class="inline-link" style="margin-top:8px" onclick="switchTab('CATALOG')">Open directory <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div></div></div><div class="availability-teaser cal-card"><div><div class="eyebrow">PLAN YOUR NEXT SESSION</div><h3>Find a free room, without the guesswork.</h3><p>Check the availability calendar across all nine facilities. Confirmed bookings and requests awaiting approval are shown separately.</p></div><div class="availability-teaser-metrics"><div><strong id="dashFreeToday">–</strong><span>Free slots today</span></div><div><strong id="dashBookedToday">–</strong><span>Booked slots today</span></div><button type="button" class="btn btn-primary btn-sm" onclick="switchTab('CALENDAR')">Open calendar <svg class="icon" width="14" height="14"><use href="#icon-arrow"/></svg></button></div></div></div>
+
+<div id="calendarTab" class="workspace-pane calendar-page hidden">
+ <div class="calendar-toolbar">
+  <div><div class="eyebrow">RESOURCE AVAILABILITY</div><h1 class="page-title" style="margin-top:8px">Facility calendar</h1><p class="page-desc">Explore available time slots before making a booking request.</p></div>
+  <div class="calendar-filters"><div class="calendar-filter"><label for="calFacultyFilter">Faculty</label><select id="calFacultyFilter" onchange="changeCalendarFaculty()"><option value="ALL">All faculties</option><option value="FSKIK">FSKIK</option><option value="FSMT">FSMT</option><option value="FPM">FPM</option><option value="FPE">FPE</option><option value="FBK">FBK</option><option value="FSK">FSK</option></select></div><div class="calendar-filter"><label for="calFacilityFilter">Facility</label><select id="calFacilityFilter" onchange="renderCalendar()"><option value="ALL">All facilities (9)</option></select></div></div>
+ </div>
+ <div class="cal-shell">
+  <section class="cal-card" aria-label="Monthly facility calendar">
+   <div class="cal-head"><div><h2 id="calMonthLabel">November 2026</h2><p>Select a date to inspect its time slots</p></div><div class="cal-month-actions"><button type="button" class="cal-today" onclick="calendarGoToday()">Today</button><button type="button" class="cal-nav" onclick="changeCalendarMonth(-1)" aria-label="Previous month">‹</button><button type="button" class="cal-nav" onclick="changeCalendarMonth(1)" aria-label="Next month">›</button></div></div>
+   <div class="cal-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+   <div id="calMonthDays" class="cal-days" role="group" aria-label="Calendar dates"></div>
+   <div class="cal-foot"><span class="cal-key available"><i></i>Available</span><span class="cal-key booked"><i></i>Booked</span><span class="cal-key pending"><i></i>Pending request</span></div>
+  </section>
+  <section class="cal-card cal-day-panel" aria-label="Selected day availability">
+   <div class="cal-head"><div><h2 id="calDayTitle" class="cal-selected-date">Tuesday, 17 November</h2><p id="calDaySubtitle" class="cal-subtitle">Time slots for the selected day</p></div><svg class="icon" width="21" height="21" style="color:#7184b7"><use href="#icon-calendar"/></svg></div>
+   <div class="cal-summary"><div class="cal-summary-card free"><strong id="calFreeCount">0</strong><span>Available</span></div><div class="cal-summary-card booked"><strong id="calBookedCount">0</strong><span>Booked</span></div><div class="cal-summary-card pending"><strong id="calPendingCount">0</strong><span>Requested</span></div></div>
+   <div id="calDayList" class="cal-day-list"></div>
+   <div class="cal-notice">Green slots are available to request. Red slots are approved bookings. Amber slots have pending requests and are temporarily unavailable. Rejected requests do not occupy slots. Data is from this browser's demo records only.</div>
+  </section>
+ </div>
+</div>
+<div id="userBookingsTab" class="workspace-pane hidden"><div class="page-header"><div><h1 class="page-title">My bookings</h1><p class="page-desc">Create, manage, and monitor your facility requests.</p></div></div><div class="record-metrics"><div class="mini-stat"><span>My requests</span><strong id="uStatTotal">0</strong></div><div class="mini-stat"><span>Pending</span><strong id="uStatPending">0</strong></div><div class="mini-stat"><span>Approved</span><strong id="uStatApproved">0</strong></div><div class="mini-stat"><span>Rejected</span><strong id="uStatRejected">0</strong></div></div><div class="booking-layout"><section class="form-card" id="bookingFormCard"><div class="form-card-header"><div><h2 id="userFormTitle">New UPSI Facility Booking</h2><p id="userFormSubtitle">Every new record starts as Pending (Rule 5).</p></div><span class="form-badge" id="userFormBadge">FR2 · ADD</span></div><form id="userBookingForm" class="booking-form" onsubmit="handleUserFormSubmit(event)"><input type="hidden" id="editRecordId" value=""><div class="field"><label for="fFacultyFilter">Faculty</label><select id="fFacultyFilter" onchange="populateFacilityOptions()"><option value="ALL">All UPSI faculties</option><option value="FSKIK">FSKIK — Fakulti Komputeran dan Meta-Teknologi</option><option value="FSMT">FSMT — Fakulti Sains dan Matematik</option><option value="FPM">FPM — Fakulti Pembangunan Manusia</option><option value="FPE">FPE — Fakulti Pengurusan dan Ekonomi</option><option value="FBK">FBK — Fakulti Bahasa dan Komunikasi</option><option value="FSK">FSK — Fakulti Sains Kemanusiaan</option></select></div><div class="field"><label for="fFacility">Facility <span style="color:#dc6571">*</span></label><select id="fFacility" required onchange="updateFacilityHelper()"></select><p class="field-helper" id="facilitySpecHint">Select a UPSI facility to view campus and capacity.</p></div><div class="form-row"><div class="field"><label for="fDate">Booking date <span style="color:#dc6571">*</span></label><input type="date" id="fDate" required onchange="refreshBookingAvailability()"></div><div class="field"><label for="fTime">Time slot <span style="color:#dc6571">*</span></label><select id="fTime" required onchange="refreshBookingAvailability()"><option value="">Select a time</option><option value="08:00 AM - 10:00 AM">08:00–10:00 AM</option><option value="10:00 AM - 12:00 PM">10:00 AM–12:00 PM</option><option value="02:00 PM - 04:00 PM">02:00–04:00 PM</option><option value="04:00 PM - 06:00 PM">04:00–06:00 PM</option><option value="08:00 AM - 12:00 PM (Half Day)">08:00 AM–12:00 PM (Half day)</option><option value="02:00 PM - 06:00 PM (Half Day)">02:00–06:00 PM (Half day)</option></select></div></div><div class="form-availability-hint" id="formSlotHint"><span id="formSlotHintText">Select a facility and date to check available time slots.</span><button type="button" class="form-calendar-link" onclick="openCalendarFromForm()">View calendar</button></div><div class="field"><div style="display:flex;align-items:center;justify-content:space-between;gap:7px"><label for="fPurpose">Purpose <span style="color:#dc6571">*</span></label><span class="subtle" id="charCounter" style="font-size:10px">0 / 200</span></div><textarea id="fPurpose" maxlength="200" rows="4" required oninput="updateCharCount()" placeholder="Describe the purpose of your booking..."></textarea></div><div class="form-buttons"><button class="btn btn-primary" type="submit" id="userSubmitBtn">Submit Booking (FR2)</button><button class="btn btn-outline hidden" type="button" id="userCancelEditBtn" onclick="resetUserForm()">Cancel</button></div></form><div class="form-note">Only your own Pending bookings can be edited or deleted. Approved and Rejected bookings are locked.</div></section><section class="table-panel"><div class="table-heading"><div><h2>Booking history</h2><p>All requests submitted under your account</p></div><div class="table-filters"><input class="filter-input" type="search" id="userSearchInput" oninput="renderUserTable()" placeholder="Search bookings..."><select class="filter-select" id="userStatusFilter" onchange="renderUserTable()"><option value="ALL">All statuses</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select></div></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Reference</th><th>Facility &amp; purpose</th><th>Date &amp; time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="userRecordsTbody"></tbody></table></div></section></div></div>
+<div id="adminBookingsTab" class="workspace-pane hidden"><div class="page-header"><div><h1 class="page-title">Approval queue</h1><p class="page-desc">Review faculty requests and make final booking decisions.</p></div></div><div class="record-metrics"><div class="mini-stat"><span>All requests</span><strong id="aStatTotal">0</strong></div><div class="mini-stat"><span>Pending review</span><strong id="aStatPending">0</strong></div><div class="mini-stat"><span>Approved</span><strong id="aStatApproved">0</strong></div><div class="mini-stat"><span>Rejected</span><strong id="aStatRejected">0</strong></div></div><section class="table-panel"><div class="table-heading"><div><h2>Faculty booking requests</h2><p>Approve or reject Pending requests. Decisions cannot be reversed through this interface.</p></div><div class="table-filters"><input type="search" class="filter-input" id="adminSearchInput" placeholder="Search requests..." oninput="renderAdminTable()"><select class="filter-select" id="adminFacultyFilter" onchange="renderAdminTable()"><option value="ALL">All faculties</option><option value="[FSKIK]">FSKIK</option><option value="[FSMT]">FSMT</option><option value="[FPM]">FPM</option><option value="[FPE]">FPE</option><option value="[FBK]">FBK</option><option value="[FSK]">FSK</option></select><select class="filter-select" id="adminStatusFilter" onchange="renderAdminTable()"><option value="ALL">All statuses</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select></div></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Reference</th><th>Requested by</th><th>Facility &amp; purpose</th><th>Date &amp; time</th><th>Status</th><th>Decision</th></tr></thead><tbody id="adminRecordsTbody"></tbody></table></div></section></div>
+<div id="catalogTab" class="workspace-pane hidden"><div class="page-header"><div><h1 class="page-title">Facility directory</h1><p class="page-desc">Explore nine teaching and collaboration spaces across the two UPSI campuses.</p></div></div><section class="panel"><div class="panel-header"><div><h3>Spaces across campus</h3><p>Browse capacity, locations, and equipment. Directory information is illustrative for this prototype.</p></div><span class="form-badge">09 FACILITIES</span></div><div id="facilityCatalogGrid"></div></section></div>
+<div id="rulesTab" class="workspace-pane hidden"><div class="page-header"><div><h1 class="page-title">Policies &amp; rules</h1><p class="page-desc">Functional requirements and governance for the DES3083 RAD prototype.</p></div></div><section class="panel"><div class="panel-header"><div><h3>System specifications</h3><p>Group 5 · Rapid Application Development · FFBS</p></div><span class="form-badge">FR1–FR5</span></div><div class="rules-grid"><div class="rules-box"><h3>Functional requirements</h3><ul><li><strong>FR1:</strong> Faculty users and administrators can log in and out using authorised accounts.</li><li><strong>FR2:</strong> Faculty users create booking records with facility, date, time, and purpose.</li><li><strong>FR3:</strong> Users can delete their own Pending booking records.</li><li><strong>FR4:</strong> Users can update their own Pending booking records.</li><li><strong>FR5:</strong> Administrators can approve or reject Pending booking records.</li></ul></div><div class="rules-box"><h3>Business rules &amp; scope</h3><ul><li><strong>Rules 1–2:</strong> Two roles (User and Administrator) and one main record type, <code>facility_bookings</code>.</li><li><strong>Rules 3–4:</strong> Users manage their own Pending records; administrators review Pending requests.</li><li><strong>Rules 5–6:</strong> New requests begin as Pending and can become Approved or Rejected.</li><li><strong>Rule 7:</strong> Finalised requests cannot be edited, deleted, or reprocessed via the normal interface.</li><li><strong>Availability:</strong> The calendar and client-side conflict checks are additional prototype features beyond the original FR1–FR5 coursework scope.</li></ul></div></div><div class="rules-note">This demonstration uses client-side accounts and browser storage. Calendar slots are checked against demo records in this browser; availability and duplicate prevention are not reliable across different users or devices without a shared backend.</div></section></div></main></div>
+    <!-- REQUISITION SLIP / INSPECTOR MODAL -->
+    <div id="recordModal"
+        class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
+        <div
+            class="bg-white border border-slate-200 rounded-lg max-w-xl w-full overflow-hidden shadow-xl max-h-[92vh] flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
+                <div class="flex items-center space-x-3">
+                    <div
+                        class="w-8 h-8 rounded bg-slate-900 text-amber-400 flex items-center justify-center font-bold font-mono-code text-xs shrink-0">
+                        UPSI
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span id="modalRefId"
+                                class="font-mono-code text-xs font-bold text-slate-900">#BK-0000</span>
+                            <span id="modalFacCode"
+                                class="text-[10px] font-mono-code px-1.5 py-0.2 bg-slate-200 text-slate-700 rounded font-semibold"></span>
+                        </div>
+                        <h3 class="text-sm font-semibold text-slate-900">UPSI Facility Booking Requisition Slip</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closeRecordModal()"
+                    class="text-xs font-medium text-slate-500 hover:text-slate-900 p-1">
+                    Close [ESC]
+                </button>
+            </div>
+
+            <div class="p-5 space-y-3.5 text-xs overflow-y-auto flex-1">
+                <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                    <span class="text-slate-500 font-medium">Booking Status</span>
+                    <div id="modalStatusBadge"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 py-2 border-b border-slate-100">
+                    <div>
+                        <span class="text-slate-500 block">Requested By</span>
+                        <span id="modalRequester" class="font-semibold text-slate-900 mt-0.5 block"></span>
+                        <span id="modalDept" class="text-[11px] text-slate-500 block mt-0.5"></span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">Submission Timestamp</span>
+                        <span id="modalCreated" class="font-mono-code text-slate-800 mt-0.5 block"></span>
+                        <span class="text-[11px] text-slate-500 block mt-0.5">Category: Academic Requisition</span>
+                    </div>
+                </div>
+
+                <div class="py-2 border-b border-slate-100">
+                    <span class="text-slate-500 block">UPSI Faculty &amp; Facility Name</span>
+                    <span id="modalFacility" class="font-semibold text-slate-900 text-sm mt-0.5 block"></span>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-[11px] text-slate-600">
+                        <span id="modalCampus" class="font-medium"></span>
+                        <span id="modalCapacity" class="font-mono-code text-slate-500"></span>
+                    </div>
+                    <p id="modalEquipment" class="text-[11px] text-slate-500 mt-1 italic"></p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 py-2 border-b border-slate-100">
+                    <div>
+                        <span class="text-slate-500 block">Booking Date</span>
+                        <span id="modalDate" class="font-mono-code font-semibold text-slate-900 mt-0.5 block"></span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">Time Slot</span>
+                        <span id="modalTime" class="font-mono-code text-slate-800 mt-0.5 block"></span>
+                    </div>
+                </div>
+
+                <div class="py-2 border-b border-slate-100">
+                    <span class="text-slate-500 block">Official Purpose</span>
+                    <p id="modalPurpose"
+                        class="text-slate-800 mt-1 p-3 bg-slate-50 border border-slate-200 rounded leading-relaxed"></p>
+                </div>
+
+                <!-- Digital Security & Policy Rule 7 -->
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded text-[11px] space-y-1.5 font-mono-code">
+                    <div class="flex items-center justify-between text-slate-600">
+                        <span>Rule 7 Policy State:</span>
+                        <span id="modalLockState" class="font-semibold text-slate-800"></span>
+                    </div>
+                    <div
+                        class="flex items-center justify-between text-slate-500 text-[10px] pt-1 border-t border-slate-200/80">
+                        <span>Digital Security Hash:</span>
+                        <span id="modalHash" class="text-slate-700 font-bold"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+                <button type="button" onclick="printRequisitionSlip()"
+                    class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold rounded shadow-xs transition-colors">
+                    <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+                        </path>
+                    </svg>
+                    <span>Cetak Slip</span>
+                </button>
+                <button type="button" onclick="closeRecordModal()"
+                    class="px-4 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded transition-colors">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINTABLE REQUISITION SLIP (Rendered exclusively for print preview & paper) -->
+    <div id="printableSlip" class="bg-white text-slate-900 font-sans">
+        <!-- Institutional Header -->
+        <div class="border-b-2 border-slate-900 pb-3 mb-3">
+            <div class="flex items-start justify-between">
+                <div class="flex items-center space-x-4">
+                    <div
+                        class="w-14 h-14 bg-slate-900 text-amber-400 flex flex-col items-center justify-center rounded font-bold font-mono-code text-sm tracking-wider border border-slate-900 shrink-0">
+                        <span>UPSI</span>
+                        <span class="text-[8px] text-white font-normal">1922</span>
+                    </div>
+                    <div>
+                        <h1 class="text-base font-bold tracking-tight text-slate-900 uppercase">Universiti Pendidikan
+                            Sultan Idris</h1>
+                        <p class="text-[11px] font-semibold text-slate-700">Pusat Pengurusan Akademik &amp; Fasiliti
+                            Makmal (Academic Resource &amp; Facility Management)</p>
+                        <p class="text-[10px] text-slate-500">Kampus Sultan Azlan Shah &amp; Kampus Sultan Abdul Jalil
+                            Shah, 35900 Tanjong Malim, Perak</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="inline-block border border-slate-900 px-3 py-1 bg-slate-50 text-right">
+                        <span
+                            class="block text-[9px] uppercase font-mono-code text-slate-500 tracking-wider">Requisition
+                            No.</span>
+                        <span id="printRefId"
+                            class="block font-mono-code font-bold text-sm text-slate-900">#BK-0000</span>
+                    </div>
+                    <p class="text-[9px] text-slate-400 mt-1 font-mono-code">Issued: <span id="printTimestamp"></span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-3 pt-2 border-t border-slate-200 flex items-center justify-between">
+                <div>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">Slip Permohonan Tempahan
+                        Fasiliti Rasmi</h2>
+                    <p class="text-[10px] text-slate-500 uppercase font-mono-code">Official Faculty Facility Booking
+                        Requisition &amp; Access Authorization Slip</p>
+                </div>
+                <div id="printStatusBadge" class="shrink-0"></div>
+            </div>
+        </div>
+
+        <!-- Security & Barcode Strip -->
+        <div class="mb-3.5 bg-slate-50 border border-slate-300 rounded p-2.5 flex items-center justify-between text-xs">
+            <div class="space-y-0.5">
+                <div class="text-[10px] text-slate-500 font-mono-code uppercase">Security Verification Reference</div>
+                <div id="printSecHash" class="font-mono-code font-bold text-slate-900 text-xs tracking-wider">
+                    UPSI-FFBS-2026-BK4105-SEC</div>
+                <div class="text-[9px] text-slate-500">DES3083 Software Engineering Process • RAD Architecture Group 5 •
+                    Compliant with FR1–FR5 &amp; Rules 1–10</div>
+            </div>
+            <div class="flex items-center space-x-3 shrink-0">
+                <!-- Barcode Graphic -->
+                <div class="text-center">
+                    <svg class="h-7 w-28 text-slate-900" viewBox="0 0 140 32" fill="currentColor">
+                        <rect x="2" y="0" width="3" height="32" />
+                        <rect x="7" y="0" width="1" height="32" />
+                        <rect x="10" y="0" width="4" height="32" />
+                        <rect x="16" y="0" width="2" height="32" />
+                        <rect x="20" y="0" width="3" height="32" />
+                        <rect x="25" y="0" width="1" height="32" />
+                        <rect x="28" y="0" width="4" height="32" />
+                        <rect x="34" y="0" width="2" height="32" />
+                        <rect x="38" y="0" width="3" height="32" />
+                        <rect x="43" y="0" width="5" height="32" />
+                        <rect x="50" y="0" width="2" height="32" />
+                        <rect x="54" y="0" width="3" height="32" />
+                        <rect x="59" y="0" width="1" height="32" />
+                        <rect x="62" y="0" width="4" height="32" />
+                        <rect x="68" y="0" width="2" height="32" />
+                        <rect x="72" y="0" width="3" height="32" />
+                        <rect x="77" y="0" width="1" height="32" />
+                        <rect x="80" y="0" width="4" height="32" />
+                        <rect x="86" y="0" width="2" height="32" />
+                        <rect x="90" y="0" width="3" height="32" />
+                        <rect x="95" y="0" width="5" height="32" />
+                        <rect x="102" y="0" width="2" height="32" />
+                        <rect x="106" y="0" width="4" height="32" />
+                        <rect x="112" y="0" width="1" height="32" />
+                        <rect x="115" y="0" width="3" height="32" />
+                        <rect x="120" y="0" width="2" height="32" />
+                        <rect x="124" y="0" width="4" height="32" />
+                        <rect x="130" y="0" width="2" height="32" />
+                        <rect x="134" y="0" width="4" height="32" />
+                    </svg>
+                    <span id="printBarcodeText"
+                        class="block font-mono-code text-[9px] text-slate-600 tracking-widest mt-0.5">*BK-0000*</span>
+                </div>
+                <!-- Mini QR Verification Graphic -->
+                <div class="w-11 h-11 bg-white border border-slate-300 p-0.5 shrink-0 flex items-center justify-center">
+                    <svg viewBox="0 0 33 33" class="w-full h-full text-slate-900" fill="currentColor">
+                        <path d="M0 0h7v7H0zM1 1h5v5H1zM2 2h3v3H2z" />
+                        <path d="M26 0h7v7h-7zM27 1h5v5h-5zM28 2h3v3h-3z" />
+                        <path d="M0 26h7v7H0zM1 27h5v5H1zM2 28h3v3H2z" />
+                        <path
+                            d="M9 1h2v2H9zM13 1h1v2h-1zM16 1h2v1h-2zM20 1h3v2h-3zM9 4h3v1H9zM14 4h2v2h-2zM18 3h2v2h-2zM22 4h1v1h-1zM9 7h1v2H9zM12 7h2v1h-2zM16 6h3v2h-3zM21 7h2v2h-2zM24 7h1v1h-1zM1 9h2v2H1zM5 9h2v1H5zM8 10h3v2H8zM13 9h1v3h-1zM16 9h3v1h-3zM21 10h2v1h-2zM25 9h2v3h-2zM29 9h2v2h-2zM2 13h3v1H2zM7 13h2v2H7zM11 13h3v1h-3zM16 12h2v3h-2zM20 13h3v2h-3zM25 13h1v1h-1zM28 13h3v1h-3zM1 16h3v1H1zM6 16h2v3H6zM10 16h2v2h-2zM14 16h3v1h-3zM19 16h2v1h-2zM23 16h3v2h-3zM28 16h2v3h-2zM3 20h2v2H3zM7 20h3v1H7zM12 19h2v3h-2zM16 20h2v1h-2zM20 20h2v2h-2zM24 19h3v2h-3zM29 20h2v2h-2zM9 23h2v2H9zM13 23h3v1h-3zM18 23h2v3h-2zM22 23h1v2h-1zM25 24h3v1h-3zM9 27h3v1H9zM14 26h2v3h-2zM18 27h2v1h-2zM22 26h3v2h-3zM27 27h2v2h-2zM9 30h2v2H9zM13 30h3v2h-3zM18 31h2v1h-2zM22 30h1v2h-1zM25 30h3v2h-3z" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Maklumat Pemohon (Applicant Details) -->
+        <div class="mb-3.5">
+            <div
+                class="bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 font-mono-code flex items-center justify-between">
+                <span>Bahagian 1: Maklumat Pemohon / Applicant Information</span>
+                <span>Rule 1 Authorized</span>
+            </div>
+            <table class="w-full text-xs border border-t-0 border-slate-300 border-collapse">
+                <tbody>
+                    <tr class="border-b border-slate-200">
+                        <td class="w-1/4 p-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200">Nama
+                            Penuh Pemohon</td>
+                        <td id="printRequesterName"
+                            class="w-1/4 p-2 font-bold text-slate-900 border-r border-slate-200"></td>
+                        <td class="w-1/4 p-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200">Fakulti
+                            / Jabatan / PTj</td>
+                        <td id="printRequesterDept" class="w-1/4 p-2 text-slate-800"></td>
+                    </tr>
+                    <tr class="border-b border-slate-200">
+                        <td class="p-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200">Peranan /
+                            Kategori Pengguna</td>
+                        <td id="printRequesterRole" class="p-2 text-slate-800 border-r border-slate-200 font-mono-code">
+                        </td>
+                        <td class="p-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200">Tarikh &amp;
+                            Masa Dihantar</td>
+                        <td id="printSubmissionTime" class="p-2 text-slate-800 font-mono-code"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 2: Butiran Tempahan & Fasiliti (Facility & Schedule) -->
+        <div class="mb-3.5">
+            <div
+                class="bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 font-mono-code flex items-center justify-between">
+                <span>Bahagian 2: Spesifikasi Fasiliti &amp; Jadual Tempahan / Facility &amp; Reservation Details</span>
+                <span>Rule 2 &amp; 3 Compliant</span>
+            </div>
+            <table class="w-full text-xs border border-t-0 border-slate-300 border-collapse">
+                <tbody>
+                    <tr class="border-b border-slate-200">
+                        <td class="w-1/4 p-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200">Nama
+                            Fasiliti / Makmal</td>
+                        <td id="printFacilityName" class="w-3/4 p-2 font-bold text-slate-900" colspan="3"></td>
+                    </tr>
+                    <tr class="border-b border-slate-200">
+                        <td class="p-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200">Kod Fasiliti
+                            &amp; Kampus</td>
+                        <td id="printFacilityLoc" class="p-2 text-slate-800 border-r border-slate-200" colspan="3"></td>
+                    </tr>
+                    <tr class="border-b border-slate-200">
+                        <td class="p-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200">Kapasiti
+                            &amp; Kelengkapan</td>
+                        <td id="printFacilitySpecs" class="p-2 text-slate-800" colspan="3"></td>
+                    </tr>
+                    <tr class="border-b border-slate-200">
+                        <td class="w-1/4 p-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200">Tarikh
+                            Penggunaan</td>
+                        <td id="printBookingDate"
+                            class="w-1/4 p-2 font-bold font-mono-code text-slate-900 border-r border-slate-200"></td>
+                        <td class="w-1/4 p-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200">Sesi
+                            &amp; Slot Masa</td>
+                        <td id="printBookingTime" class="w-1/4 p-2 font-bold font-mono-code text-slate-900"></td>
+                    </tr>
+                    <tr>
+                        <td class="p-2 bg-slate-50 font-semibold text-slate-600 border-r border-slate-200">Status Aliran
+                            Kerja (Rule 7)</td>
+                        <td id="printLockState" class="p-2 text-slate-800 font-mono-code text-[11px]" colspan="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 3: Tujuan Rasmi Penggunaan (Official Purpose) -->
+        <div class="mb-3.5">
+            <div
+                class="bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 font-mono-code">
+                Bahagian 3: Tujuan Rasmi &amp; Justifikasi Penggunaan / Official Academic Purpose
+            </div>
+            <div class="border border-t-0 border-slate-300 p-2.5 bg-slate-50/50">
+                <p id="printPurpose" class="text-xs text-slate-900 leading-relaxed font-medium"></p>
+            </div>
+        </div>
+
+        <!-- Section 4: Pengesahan & Kelulusan (Endorsement & Signatures) -->
+        <div class="mb-3.5">
+            <div
+                class="bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 font-mono-code">
+                Bahagian 4: Ruangan Pengesahan, Kelulusan &amp; Catatan Pentadbiran / Sign-Off &amp; Approvals
+            </div>
+            <div class="grid grid-cols-3 border border-t-0 border-slate-300 divide-x divide-slate-300 text-xs">
+                <!-- Sign-off 1: Requester -->
+                <div class="p-2.5 flex flex-col justify-between h-36">
+                    <div>
+                        <span class="block font-bold text-[10px] text-slate-900 uppercase">1. Perakuan Pemohon</span>
+                        <span class="block text-[9px] text-slate-500">Applicant Certification</span>
+                        <p class="text-[8.5px] text-slate-500 mt-1 leading-tight">Saya memperakui bahawa maklumat di
+                            atas adalah benar dan berjanji akan mematuhi semua SOP fasiliti.</p>
+                    </div>
+                    <div>
+                        <div class="border-b border-dashed border-slate-400 pb-1 mb-1 text-[10px] font-medium text-slate-800"
+                            id="printSigRequester"></div>
+                        <div class="flex justify-between text-[8.5px] text-slate-500">
+                            <span>Tandatangan Pemohon</span>
+                            <span>Tarikh</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sign-off 2: Lab Officer -->
+                <div class="p-2.5 flex flex-col justify-between h-36">
+                    <div>
+                        <span class="block font-bold text-[10px] text-slate-900 uppercase">2. Pegawai Makmal
+                            Bertugas</span>
+                        <span class="block text-[9px] text-slate-500">Facility / Laboratory Officer</span>
+                        <div class="mt-1.5 space-y-0.5 text-[8.5px] text-slate-700 font-mono-code">
+                            <div>[ ] Serahan Kunci Direkodkan</div>
+                            <div>[ ] Pemeriksaan Fizikal Selesai</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="border-b border-dashed border-slate-400 pb-1 mb-1 h-4"></div>
+                        <div class="flex justify-between text-[8.5px] text-slate-500">
+                            <span>Cop &amp; Tandatangan Pegawai</span>
+                            <span>Tarikh</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sign-off 3: Dean / Admin Approval -->
+                <div class="p-2.5 flex flex-col justify-between h-36">
+                    <div>
+                        <span class="block font-bold text-[10px] text-slate-900 uppercase">3. Kelulusan Pentadbir
+                            Fakulti</span>
+                        <span class="block text-[9px] text-slate-500">Dean / System Administrator</span>
+                        <div class="mt-1">
+                            <span class="text-[8.5px] text-slate-500 block">Status Keputusan (FR5):</span>
+                            <span id="printDecisionStamp"
+                                class="inline-block mt-0.5 font-bold font-mono-code text-[10px]"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="border-b border-dashed border-slate-400 pb-1 mb-1 h-4"></div>
+                        <div class="flex justify-between text-[8.5px] text-slate-500">
+                            <span>Cop Kelulusan Rasmi</span>
+                            <span>Tarikh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Terma & Peraturan (Terms & SOP) -->
+        <div class="border border-slate-300 p-2 bg-slate-50/70 rounded-xs mb-3 text-[9.5px] text-slate-600 space-y-1">
+            <span class="font-bold text-slate-800 uppercase block font-mono-code text-[8.5px] tracking-wider">Peraturan
+                &amp; Syarat Penggunaan Fasiliti UPSI (SOP):</span>
+            <ol class="list-decimal list-inside space-y-0.5 leading-snug">
+                <li>Slip permohonan ini merupakan dokumen sah kelulusan capaian fasiliti dan wajib ditunjukkan kepada
+                    petugas keselamatan / pembantu makmal bertugas sebelum kemasukan.</li>
+                <li>Pengguna bertanggungjawab sepenuhnya ke atas peralatan, kebersihan, dan keselamatan bilik sepanjang
+                    tempoh penggunaan. Sebarang kerosakan hendaklah dilaporkan segera.</li>
+                <li>Pindaan atau pembatalan hanya dibenarkan semasa rekod berstatus 'Pending'. Rekod yang telah
+                    diluluskan/ditolak adalah dikunci secara kekal mengikut Peraturan 7 FFBS.</li>
+                <li>Kunci dan kad akses fasiliti hendaklah dikembalikan kepada pejabat pentadbiran dalam tempoh 15 minit
+                    selepas tamat sesi tempahan.</li>
+            </ol>
+        </div>
+
+        <!-- Footer -->
+        <div
+            class="border-t border-slate-300 pt-1.5 flex items-center justify-between text-[8.5px] text-slate-400 font-mono-code">
+            <div>UNIVERSITI PENDIDIKAN SULTAN IDRIS (UPSI) • FFBS V2.4</div>
+            <div>DOKUMEN INI DIJANA SECARA ELEKTRONIK • SAH TANPA TANDATANGAN BASAH JIKA BERSTATUS APPROVED</div>
+        </div>
+    </div>
+
+
+<footer class="no-print"><div><span>© UPSI Faculty Facility Booking System · DES3083 Group 5 (RAD)</span><span>Academic prototype · 2026/2027</span></div></footer>
+    <script>
+        // --- UPSI FACULTY FACILITIES DIRECTORY (UI Reference Only — Obeys Rule 2 single main record type) ---
+        const UPSI_FACILITIES = [
+            {
+                facultyCode: 'FSKIK',
+                facultyFull: 'Fakulti Komputeran dan Meta-Teknologi (FSKIK)',
+                name: '[FSKIK] Makmal Kejuruteraan Perisian 1 (Blok B, KSAS)',
+                code: 'FSKIK-MKP1',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '40 Workstations',
+                equipment: 'Dual-Monitor PCs, Smartboard, Gigabit LAN'
+            },
+            {
+                facultyCode: 'FSKIK',
+                facultyFull: 'Fakulti Komputeran dan Meta-Teknologi (FSKIK)',
+                name: '[FSKIK] Makmal Multimedia & Realiti Maya (Aras 2, KSAJS)',
+                code: 'FSKIK-MMVR',
+                campus: 'Kampus Sultan Abdul Jalil Shah',
+                capacity: '35 Workstations',
+                equipment: 'iMac Studio Nodes, VR Headsets, 4K Projector'
+            },
+            {
+                facultyCode: 'FSKIK',
+                facultyFull: 'Fakulti Komputeran dan Meta-Teknologi (FSKIK)',
+                name: '[FSKIK] Bilik Mesyuarat Utama FSKIK (Bangunan Malim Sarjana)',
+                code: 'FSKIK-BMU1',
+                campus: 'Kampus Sultan Abdul Jalil Shah',
+                capacity: '28 Seats',
+                equipment: 'Teleconferencing System, Dual 75" Smart TV, PA System'
+            },
+            {
+                facultyCode: 'FSMT',
+                facultyFull: 'Fakulti Sains dan Matematik (FSMT)',
+                name: '[FSMT] Makmal Komputer & Statistik Data (Blok 1, KSAS)',
+                code: 'FSMT-MKSD',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '40 Workstations',
+                equipment: 'SPSS / MATLAB / Python Workstations, Laser Projector'
+            },
+            {
+                facultyCode: 'FSMT',
+                facultyFull: 'Fakulti Sains dan Matematik (FSMT)',
+                name: '[FSMT] Bilik Seminar Sains & Matematik (Blok Pentadbiran FSMT)',
+                code: 'FSMT-BSSM',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '50 Seats',
+                equipment: 'Interactive Rostrum, Wireless Mic Array, Projector'
+            },
+            {
+                facultyCode: 'FPM',
+                facultyFull: 'Fakulti Pembangunan Manusia (FPM)',
+                name: '[FPM] Bilik Microteaching & Simulasi Pedagogi 1 (KSAS)',
+                code: 'FPM-BMSP1',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '30 Seats',
+                equipment: 'PTZ Observation Cameras, Audio Recording Console, Smartboard'
+            },
+            {
+                facultyCode: 'FPE',
+                facultyFull: 'Fakulti Pengurusan dan Ekonomi (FPE)',
+                name: '[FPE] Bilik Persidangan Eksekutif FPE (Blok A, KSAS)',
+                code: 'FPE-BPE1',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '32 Seats',
+                equipment: 'Executive Conference Table, Webex Board, LED Wall'
+            },
+            {
+                facultyCode: 'FBK',
+                facultyFull: 'Fakulti Bahasa dan Komunikasi (FBK)',
+                name: '[FBK] Makmal Bahasa Digital & Audio Visual (KSAJS)',
+                code: 'FBK-MBDAV',
+                campus: 'Kampus Sultan Abdul Jalil Shah',
+                capacity: '36 Booths',
+                equipment: 'Sanako Digital Language Console, Acoustic Headsets'
+            },
+            {
+                facultyCode: 'FSK',
+                facultyFull: 'Fakulti Sains Kemanusiaan (FSK)',
+                name: '[FSK] Bilik Kolokium Pascasiswazah FSK (KSAS)',
+                code: 'FSK-BKP1',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '45 Seats',
+                equipment: 'Viva Defense Setup, Dual Projectors, PA System'
+            }
+        ];
+
+        // --- AUTHORISED UPSI ACCOUNTS (Rule 1: Strictly User and Administrator) ---
+        const AUTHORISED_USERS = [
+            { id: 1, username: 'haikal', password: 'user123', fullName: 'Haikal', dept: 'FSKIK • Kejuruteraan Perisian', role: 'User' },
+            { id: 2, username: 'aikman', password: 'user123', fullName: 'Aikman', dept: 'FPM • Pendidikan & Pembangunan Manusia', role: 'User' },
+            { id: 3, username: 'admin', password: 'admin123', fullName: 'En. Ahmad Razak Bin Othman', dept: 'Pejabat Pentadbiran Fasiliti FSKIK', role: 'Administrator' }
+        ];
+
+        // --- SEED BOOKING RECORDS (Rule 2: Single main entity `facility_bookings`) ---
+        const SEED_RECORDS = [
+            {
+                id: 4101,
+                userId: 1,
+                requesterName: 'Haikal',
+                facilityName: '[FSKIK] Makmal Kejuruteraan Perisian 1 (Blok B, KSAS)',
+                bookingDate: '2026-11-12',
+                bookingTime: '10:00 AM - 12:00 PM',
+                purpose: 'DES3083 Software Engineering Process — Sesi Penilaian Prototaip RAD Kumpulan 5',
+                status: 'Pending',
+                createdAt: '2026-11-01 09:15'
+            },
+            {
+                id: 4102,
+                userId: 1,
+                requesterName: 'Haikal',
+                facilityName: '[FSKIK] Bilik Mesyuarat Utama FSKIK (Bangunan Malim Sarjana)',
+                bookingDate: '2026-11-06',
+                bookingTime: '02:00 PM - 04:00 PM',
+                purpose: 'Pembentangan Kemajuan Projek Tahun Akhir (SirahAble) Bersama Penyelia',
+                status: 'Approved',
+                createdAt: '2026-10-28 14:30'
+            },
+            {
+                id: 4103,
+                userId: 1,
+                requesterName: 'Haikal',
+                facilityName: '[FSKIK] Makmal Multimedia & Realiti Maya (Aras 2, KSAJS)',
+                bookingDate: '2026-11-04',
+                bookingTime: '08:00 AM - 10:00 AM',
+                purpose: 'Sesi Ujian Kebolehgunaan Antara Muka (UI/UX Usability Testing)',
+                status: 'Rejected',
+                createdAt: '2026-10-27 11:05'
+            },
+            {
+                id: 4104,
+                userId: 1,
+                requesterName: 'Haikal',
+                facilityName: '[FSMT] Makmal Komputer & Statistik Data (Blok 1, KSAS)',
+                bookingDate: '2026-11-18',
+                bookingTime: '02:00 PM - 06:00 PM (Half Day)',
+                purpose: 'Bengkel Pengujian Perisian & Pengesahan Pangkalan Data SQL',
+                status: 'Pending',
+                createdAt: '2026-11-02 08:40'
+            },
+            {
+                id: 4105,
+                userId: 2,
+                requesterName: 'Aikman',
+                facilityName: '[FPM] Bilik Microteaching & Simulasi Pedagogi 1 (KSAS)',
+                bookingDate: '2026-11-15',
+                bookingTime: '08:00 AM - 12:00 PM (Half Day)',
+                purpose: 'Simulasi Pengajaran Mikro & Persediaan Latihan Mengajar (e-RPH)',
+                status: 'Pending',
+                createdAt: '2026-11-01 16:20'
+            },
+            {
+                id: 4106,
+                userId: 2,
+                requesterName: 'Aikman',
+                facilityName: '[FBK] Makmal Bahasa Digital & Audio Visual (KSAJS)',
+                bookingDate: '2026-11-08',
+                bookingTime: '10:00 AM - 12:00 PM',
+                purpose: 'Rakaman Bahan Bantu Mengajar Interaktif',
+                status: 'Approved',
+                createdAt: '2026-10-29 10:00'
+            }
+        ];
+
+        const DB_KEY = 'upsi_ffbs_g5_rad_records';
+        let currentUser = null;
+        let activeTab = 'DASHBOARD';
+        let calendarSelectedDate = localDateISO(new Date());
+        let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+        // Calendar calculations are local to the demo browser storage.
+        function localDateISO(date) {
+            return date.getFullYear() + '-' + String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
+        }
+
+        const DISPLAY_SLOTS = [
+            {value:'08:00 AM - 10:00 AM',label:'08:00 – 10:00',start:480,end:600},
+            {value:'10:00 AM - 12:00 PM',label:'10:00 – 12:00',start:600,end:720},
+            {value:'02:00 PM - 04:00 PM',label:'14:00 – 16:00',start:840,end:960},
+            {value:'04:00 PM - 06:00 PM',label:'16:00 – 18:00',start:960,end:1080}
+        ];
+
+        function parseSlotRange(text) {
+            const match = String(text || '').match(/^(\d{1,2}):(\d{2})\s*(AM|PM)\s*-\s*(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+            if(!match) return null;
+            const mins = (hour,minute,meridian) => ((Number(hour)%12)+(meridian.toUpperCase()==='PM'?12:0))*60+Number(minute);
+            return {start:mins(match[1],match[2],match[3]),end:mins(match[4],match[5],match[6])};
+        }
+
+        function getSlotState(facilityName,date,start,end,excludeId=null,records=null) {
+            const matches=(records || getRecords()).filter(r => {
+                if (r.facilityName !== facilityName || r.bookingDate !== date || r.status === 'Rejected') return false;
+                if (excludeId != null && r.id === Number(excludeId)) return false;
+                const range = parseSlotRange(r.bookingTime);
+                return range && range.start < end && range.end > start;
+            });
+            return {status:matches.some(r=>r.status==='Approved')?'Booked':matches.some(r=>r.status==='Pending')?'Pending':'Available',records:matches};
+        }
+
+        function calendarFacilities() {
+            const faculty = document.getElementById('calFacultyFilter').value;
+            const room = document.getElementById('calFacilityFilter').value;
+            return UPSI_FACILITIES.filter(f=>(faculty==='ALL'||f.facultyCode===faculty)&&(room==='ALL'||f.code===room));
+        }
+
+        function changeCalendarFaculty() {
+            const faculty = document.getElementById('calFacultyFilter').value;
+            const roomSel = document.getElementById('calFacilityFilter');
+            const rooms = UPSI_FACILITIES.filter(f=>faculty==='ALL'||f.facultyCode===faculty);
+            roomSel.innerHTML='<option value="ALL">All facilities ('+rooms.length+')</option>' + rooms.map(f=>`<option value="${escapeHTML(f.code)}">${escapeHTML(f.name.replace(/^\[[^\]]+\]\s*/,''))}</option>`).join('');
+            renderCalendar();
+        }
+
+        function changeCalendarMonth(delta) {
+            calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth()+delta, 1);
+            calendarSelectedDate = localDateISO(new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1));
+            renderCalendar();
+        }
+
+        function calendarGoToday() {
+            const now = new Date();
+            calendarMonth = new Date(now.getFullYear(),now.getMonth(),1);
+            calendarSelectedDate = localDateISO(now);
+            renderCalendar();
+        }
+
+        function pickCalendarDay(date) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+            calendarSelectedDate = date;
+            const [y,m]=date.split('-').map(Number);
+            calendarMonth=new Date(y,m-1,1);
+            renderCalendar();
+        }
+
+        function calendarStatusCounts(facilities,date,records) {
+            const counts = {Available:0,Booked:0,Pending:0};
+            facilities.forEach(f=>DISPLAY_SLOTS.forEach(slot=>{
+                counts[getSlotState(f.name,date,slot.start,slot.end,null,records).status]++;
+            }));
+            return counts;
+        }
+
+        function renderCalendar() {
+            if (!currentUser) return;
+            const facilities = calendarFacilities();
+            const records=getRecords();
+            const monthHead=document.getElementById('calMonthLabel');
+            monthHead.textContent=calendarMonth.toLocaleDateString('en-MY',{month:'long',year:'numeric'});
+            const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
+            const firstDay=new Date(year,month,1).getDay();
+            const totalDays=new Date(year,month+1,0).getDate();
+            const today=localDateISO(new Date());
+            const grid=[];
+            const count= Math.ceil((firstDay+totalDays)/7)*7;
+            for(let i=0;i<count;i++) {
+                const dateObj=new Date(year,month,i-firstDay+1);
+                const iso=localDateISO(dateObj),inMonth=dateObj.getMonth()===month;
+                const status=calendarStatusCounts(facilities,iso,records);
+                const shortCount=status.Available+' free';
+                let dayClass='cal-day'+(iso===calendarSelectedDate?' is-selected':'')+(iso===today?' is-today':'')+(!inMonth?' is-other':'')+(iso<today?' is-past':'');
+                grid.push(`<button type="button" class="${dayClass}" onclick="pickCalendarDay('${iso}')" aria-pressed="${iso===calendarSelectedDate}" aria-label="${escapeHTML(dateObj.toLocaleDateString('en-MY',{dateStyle:'full'}))}, ${status.Available} available, ${status.Booked} booked, ${status.Pending} requested"><span class="cal-number">${dateObj.getDate()}</span><span class="cal-dot-row"><i class="cal-dot available"></i>${status.Booked?'<i class="cal-dot booked"></i>':''}${status.Pending?'<i class="cal-dot pending"></i>':''}</span><span class="cal-day-count">${shortCount}</span></button>`);
+            }
+            document.getElementById('calMonthDays').innerHTML=grid.join('');
+            const selected = new Date(calendarSelectedDate+'T12:00:00');
+            document.getElementById('calDayTitle').textContent=selected.toLocaleDateString('en-MY',{weekday:'long',day:'numeric',month:'long'});
+            document.getElementById('calDaySubtitle').textContent=facilities.length===1?facilities[0].code+' · '+facilities[0].campus:facilities.length+' facilities · 08:00–18:00';
+            const counts=calendarStatusCounts(facilities,calendarSelectedDate,records);
+            document.getElementById('calFreeCount').textContent=counts.Available;
+            document.getElementById('calBookedCount').textContent=counts.Booked;
+            document.getElementById('calPendingCount').textContent=counts.Pending;
+            const past=calendarSelectedDate < today;
+            document.getElementById('calDayList').innerHTML=facilities.map(f=>{
+                const freeCount=DISPLAY_SLOTS.filter(slot=>getSlotState(f.name,calendarSelectedDate,slot.start,slot.end,null,records).status==='Available').length;
+                const short=f.name.replace(/^\[[^\]]+\]\s*/,'');
+                return `<article class="cal-room"><div class="cal-room-top"><div><div class="cal-room-title">${escapeHTML(short)}</div><div class="cal-room-code">${escapeHTML(f.code)} · ${escapeHTML(f.capacity)}</div></div><span class="cal-room-kpi">${freeCount}/4 free</span></div><div class="cal-slots">${DISPLAY_SLOTS.map(slot=>{
+                    const state=getSlotState(f.name,calendarSelectedDate,slot.start,slot.end,null,records);
+                    const isFree=state.status==='Available';
+                    const mayBook=isFree&&!past&&currentUser.role==='User';
+                    const click=mayBook?`onclick="bookCalendarSlot('${f.code}','${calendarSelectedDate}','${slot.value}')"`:'';
+                    const caption=state.status==='Available'?(past?'Free · past date':currentUser.role==='User'?'Available · select':'Available'):state.status==='Pending'?'Pending request':'Booked';
+                    return `<button type="button" class="cal-slot ${state.status.toLowerCase()}" ${click} ${mayBook?'':'disabled'} aria-label="${escapeHTML(f.code+' '+slot.label+' '+caption)}"><time>${slot.label}</time><small>${caption}</small></button>`;
+                }).join('')}</div></article>`;
+            }).join('');
+        }
+
+        function openCalendarFromForm() {
+            const fac=UPSI_FACILITIES.find(f=>f.name===document.getElementById('fFacility').value);
+            const date=document.getElementById('fDate').value;
+            switchTab('CALENDAR');
+            if(fac){ document.getElementById('calFacultyFilter').value=fac.facultyCode; changeCalendarFaculty(); document.getElementById('calFacilityFilter').value=fac.code; }
+            if(/^\d{4}-\d{2}-\d{2}$/.test(date)){
+                calendarSelectedDate=date;
+                const [y,m]=date.split('-').map(Number);
+                calendarMonth=new Date(y,m-1,1);
+            }
+            renderCalendar();
+        }
+
+        function bookCalendarSlot(code,date,time) {
+            if(!currentUser||currentUser.role!=='User') return;
+            const facility=UPSI_FACILITIES.find(f=>f.code===code);
+            const slot=DISPLAY_SLOTS.find(s=>s.value===time);
+            if(!facility||!slot||date<localDateISO(new Date()))return;
+            const state=getSlotState(facility.name,date,slot.start,slot.end);
+            if(state.status!=='Available') {renderCalendar();showToast('The selected time slot is no longer available. Please pick another.','error');return;}
+            switchTab('BOOKINGS');
+            resetUserForm();
+            document.getElementById('fFacultyFilter').value=facility.facultyCode;
+            populateFacilityOptions(facility.name);
+            document.getElementById('fDate').value=date;
+            document.getElementById('fTime').value=time;
+            refreshBookingAvailability();
+            document.getElementById('bookingFormCard').scrollIntoView({behavior:'smooth',block:'start'});
+            document.getElementById('fPurpose').focus({preventScroll:true});
+        }
+
+        function refreshBookingAvailability() {
+            const facility=document.getElementById('fFacility').value;
+            const date=document.getElementById('fDate').value;
+            const timeSelect=document.getElementById('fTime');
+            const editId=document.getElementById('editRecordId').value;
+            const hint=document.getElementById('formSlotHint');
+            const hintText=document.getElementById('formSlotHintText');
+            hint.className='form-availability-hint';
+            [...timeSelect.options].forEach(option=>{
+                if(!option.value) return;
+                const range=parseSlotRange(option.value);
+                option.disabled=!!(facility&&date&&range&&getSlotState(facility,date,range.start,range.end,editId||null).status!=='Available');
+            });
+            if(!facility||!date) {hintText.textContent='Select a facility and date to check available time slots.';return;}
+            const time=timeSelect.value;
+            const range=parseSlotRange(time);
+            const free=DISPLAY_SLOTS.filter(slot=>getSlotState(facility,date,slot.start,slot.end,editId||null).status==='Available').length;
+            if(date<localDateISO(new Date())){hint.classList.add('warning');hintText.textContent='Past dates cannot be booked. Choose today or a future date.';return;}
+            if(range){
+                const status=getSlotState(facility,date,range.start,range.end,editId||null).status;
+                if(status==='Available') {hint.classList.add('positive'); hintText.textContent='Available to request. Approval is still required.';}
+                else {hint.classList.add('warning');hintText.textContent=status==='Booked'?'Already booked. Choose another time.':'Another booking request is pending for this time. Choose another slot.';}
+            } else {hintText.textContent=free+' of 4 standard time slots available. Select a free time slot.';}
+        }
+
+        function initDB() {
+            if (!localStorage.getItem(DB_KEY)) {
+                localStorage.setItem(DB_KEY, JSON.stringify(SEED_RECORDS));
+            }
+            populateFacilityOptions();
+            changeCalendarFaculty();
+            renderCatalogGrid();
+            renderHomepageFacilities();
+            showPublicView('HOME');
+        }
+
+        function getRecords() {
+            if (!localStorage.getItem(DB_KEY)) {
+                localStorage.setItem(DB_KEY, JSON.stringify(SEED_RECORDS));
+            }
+            return JSON.parse(localStorage.getItem(DB_KEY) || '[]');
+        }
+
+        function saveRecords(records) {
+            localStorage.setItem(DB_KEY, JSON.stringify(records));
+        }
+
+        function resetSeedDataset() {
+            localStorage.setItem(DB_KEY, JSON.stringify(SEED_RECORDS));
+            resetUserForm();
+            refreshViews();
+            showToast('UPSI facility booking dataset restored to default evaluation state.', 'neutral');
+        }
+
+        function populateFacilityOptions(selectedValue = '') {
+            const facFilter = document.getElementById('fFacultyFilter') ? document.getElementById('fFacultyFilter').value : 'ALL';
+            const selectEl = document.getElementById('fFacility');
+            if (!selectEl) return;
+
+            const currentVal = selectedValue || selectEl.value;
+            const list = facFilter === 'ALL'
+                ? UPSI_FACILITIES
+                : UPSI_FACILITIES.filter(item => item.facultyCode === facFilter);
+
+            selectEl.innerHTML = '<option value="">Select UPSI facility...</option>' +
+                list.map(item => `<option value="${item.name}">${item.name}</option>`).join('');
+
+            if (currentVal && list.some(i => i.name === currentVal)) {
+                selectEl.value = currentVal;
+            }
+            updateFacilityHelper();
+        }
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('globalToast');
+            const dot = document.getElementById('globalToastDot');
+            const text = document.getElementById('globalToastText');
+
+            box.className = 'rounded-md border p-3.5 flex items-center justify-between ';
+            if (type === 'error') {
+                box.className += 'bg-rose-50 border-rose-200 text-rose-900';
+                dot.className = 'w-2 h-2 rounded-full shrink-0 bg-rose-600';
+            } else if (type === 'neutral') {
+                box.className += 'bg-slate-100 border-slate-300 text-slate-800';
+                dot.className = 'w-2 h-2 rounded-full shrink-0 bg-slate-600';
+            } else {
+                box.className += 'bg-emerald-50 border-emerald-200 text-emerald-900';
+                dot.className = 'w-2 h-2 rounded-full shrink-0 bg-emerald-600';
+            }
+            text.textContent = msg;
+            box.classList.remove('hidden');
+        }
+
+        function hideToast() {
+            document.getElementById('globalToast').classList.add('hidden');
+        }
+
+        function quickAuthenticate(u, p) {
+            document.getElementById('loginUsername').value = u;
+            document.getElementById('loginPassword').value = p;
+            document.querySelector('#authView form').requestSubmit();
+        }
+
+        // --- FR1: LOGIN & LOGOUT ---
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('loginUsername').value.trim().toLowerCase();
+            const p = document.getElementById('loginPassword').value;
+            const errBox = document.getElementById('loginErrorAlert');
+
+            const user = AUTHORISED_USERS.find(acc => acc.username === u && acc.password === p);
+            if (!user) {
+                errBox.textContent = 'Invalid UPSI credentials. Use the quick demo buttons below to test User or Admin roles.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            currentUser = user;
+            activeTab = 'DASHBOARD';
+            hideToast();
+            updateShellVisibility();
+            refreshViews();
+        }
+
+        function showPublicView(page) {
+            if (currentUser) { updateShellVisibility(); return; }
+            const isHome = page !== 'LOGIN';
+            document.getElementById('homeView').classList.toggle('hidden', !isHome);
+            document.getElementById('authView').classList.toggle('hidden', isHome);
+            document.getElementById('appShell').classList.add('hidden');
+            document.getElementById('publicNav').classList.toggle('hidden', !isHome);
+            document.getElementById('publicHeaderActions').classList.remove('hidden');
+            document.getElementById('topSessionBar').classList.add('hidden');
+            document.getElementById('globalHeader').classList.remove('logged-in');
+            window.scrollTo(0, 0);
+        }
+
+        function navigateBrand() {
+            if (currentUser) switchTab('DASHBOARD');
+            else showPublicView('HOME');
+        }
+
+        function logout() {
+            currentUser = null;
+            resetUserForm();
+            hideToast();
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            showPublicView('HOME');
+        }
+
+        function updateShellVisibility() {
+            if (!currentUser) { showPublicView('HOME'); return; }
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('authView').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+            document.getElementById('publicNav').classList.add('hidden');
+            document.getElementById('publicHeaderActions').classList.add('hidden');
+            document.getElementById('topSessionBar').classList.remove('hidden');
+            document.getElementById('globalHeader').classList.add('logged-in');
+            document.getElementById('headerUserName').textContent = currentUser.fullName;
+            document.getElementById('headerUserMeta').textContent = currentUser.role === 'Administrator' ? 'Administrator' : 'Faculty user';
+            document.getElementById('sidebarRoleTag').textContent = currentUser.role === 'Administrator' ? 'Administrator' : 'Faculty user';
+            document.getElementById('sidebarUserName').textContent = currentUser.fullName;
+            document.getElementById('sidebarUserDept').textContent = currentUser.dept;
+            document.getElementById('sidebarAvatar').textContent = initials(currentUser.fullName);
+            document.getElementById('headerAvatar').textContent = initials(currentUser.fullName);
+            document.getElementById('navTabBookingsLabel').textContent = currentUser.role === 'Administrator' ? 'Approval queue' : 'My bookings';
+            document.getElementById('workspaceDate').textContent = new Date().toLocaleDateString('en-MY', {day:'numeric',month:'short',year:'numeric'});
+            switchTab(activeTab);
+            window.scrollTo(0, 0);
+        }
+
+        function initials(name) {
+            const chunks = String(name || 'UP').split(' ').filter(Boolean);
+            return (chunks.length > 1 ? chunks[0][0] + chunks[chunks.length-1][0] : (chunks[0] || 'UP').slice(0,2)).toUpperCase();
+        }
+
+        function switchTab(tabName) {
+            if (!currentUser) { showPublicView('LOGIN'); return; }
+            activeTab = tabName;
+            const paneIds = ['dashboardTab','calendarTab','userBookingsTab','adminBookingsTab','catalogTab','rulesTab'];
+            paneIds.forEach(id => document.getElementById(id).classList.add('hidden'));
+            const labels = {DASHBOARD:'Overview', BOOKINGS:currentUser.role === 'Administrator' ? 'Approval queue' : 'My bookings', CALENDAR:'Availability calendar', CATALOG:'Facility directory', RULES:'Policies & rules'};
+            document.getElementById('activeBreadcrumb').textContent = labels[tabName] || 'Overview';
+            ['DASHBOARD','BOOKINGS','CALENDAR','CATALOG','RULES'].forEach(name => {
+                const button = document.getElementById('navTab' + name.charAt(0) + name.slice(1).toLowerCase());
+                button.classList.toggle('active', name === tabName);
+                if (name === tabName) button.setAttribute('aria-current','page');
+                else button.removeAttribute('aria-current');
+            });
+            let pane = 'dashboardTab';
+            if (tabName === 'BOOKINGS') pane = currentUser.role === 'Administrator' ? 'adminBookingsTab' : 'userBookingsTab';
+            if (tabName === 'CALENDAR') pane = 'calendarTab';
+            if (tabName === 'CATALOG') pane = 'catalogTab';
+            if (tabName === 'RULES') pane = 'rulesTab';
+            document.getElementById(pane).classList.remove('hidden');
+            refreshViews();
+            if(tabName==='CALENDAR') renderCalendar();
+            window.scrollTo({top:0,behavior:'smooth'});
+        }
+
+        function openNewBooking() {
+            if (!currentUser || currentUser.role !== 'User') return;
+            switchTab('BOOKINGS');
+            resetUserForm();
+            document.getElementById('bookingFormCard').scrollIntoView({behavior:'smooth',block:'start'});
+            document.getElementById('fFacility').focus({preventScroll:true});
+        }
+
+        function dashboardPrimaryAction() {
+            if (!currentUser) return;
+            if (currentUser.role === 'Administrator') switchTab('BOOKINGS');
+            else openNewBooking();
+        }
+
+        function escapeHTML(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        function renderHomepageFacilities() {
+            const target = document.getElementById('homeFacilityCards');
+            if (!target) return;
+            const chosen = [UPSI_FACILITIES[0], UPSI_FACILITIES[5], UPSI_FACILITIES[2]];
+            target.innerHTML = chosen.map((f,i) => `
+                <article class="home-facility-card">
+                    <div class="facility-art v${i+1}"><span class="art-code">${escapeHTML(f.code)}</span><div class="art-icon"><svg class="icon" width="33" height="33"><use href="#icon-${i === 2 ? 'users':'building'}"/></svg></div></div>
+                    <div class="facility-card-body"><div class="meta">${escapeHTML(f.facultyCode)} · FACILITY</div><h3>${escapeHTML(f.name.replace(/^\[[^\]]+\]\s*/,''))}</h3><div class="facility-detail"><svg class="icon" width="14" height="14"><use href="#icon-users"/></svg> ${escapeHTML(f.capacity)}</div><div class="facility-detail"><svg class="icon" width="14" height="14"><use href="#icon-pin"/></svg> ${escapeHTML(f.campus)}</div></div>
+                </article>`).join('');
+        }
+
+        function renderDashboard() {
+            if (!currentUser) return;
+            const data = getRecords().filter(r => currentUser.role === 'Administrator' || r.userId === currentUser.id);
+            const totals = {Pending:0,Approved:0,Rejected:0};
+            data.forEach(r => { if (Object.hasOwn(totals, r.status)) totals[r.status]++; });
+            document.getElementById('dashGreetingName').textContent = currentUser.role === 'Administrator' ? 'Ready to review, ' + currentUser.fullName.split(' ')[0] + '?' : 'Welcome back, ' + currentUser.fullName.split(' ')[0] + '.';
+            document.getElementById('dashIntro').textContent = currentUser.role === 'Administrator' ? 'Stay on top of incoming facility requests and keep your approval queue moving.' : 'Here is what is happening with your facility bookings. Pick up right where you left off.';
+            document.getElementById('dashPrimaryAction').innerHTML = currentUser.role === 'Administrator' ? '<svg class="icon" width="17" height="17"><use href="#icon-file"/></svg> Review requests' : '<svg class="icon" width="17" height="17"><use href="#icon-plus"/></svg> New booking';
+            document.getElementById('recentSubtext').textContent = currentUser.role === 'Administrator' ? 'Latest requests across faculties' : 'Latest requests from your account';
+            document.getElementById('dStatTotal').textContent = data.length;
+            for(const status of ['Pending','Approved','Rejected']) {
+                document.getElementById('dStat' + status).textContent = totals[status];
+                document.getElementById('dBreak' + status).textContent = totals[status];
+                document.getElementById('dBar' + status).style.width = (data.length ? (totals[status]/data.length)*100 : 0) + '%';
+            }
+            const dayCounts=calendarStatusCounts(UPSI_FACILITIES,localDateISO(new Date()),getRecords());
+            document.getElementById('dashFreeToday').textContent=dayCounts.Available;
+            document.getElementById('dashBookedToday').textContent=dayCounts.Booked;
+            const recent = [...data].sort((a,b)=> String(b.createdAt || '').localeCompare(String(a.createdAt || '')) || b.id-a.id).slice(0,5);
+            const list = document.getElementById('dashRecentList');
+            if(!recent.length) { list.innerHTML='<div class="empty-state">No booking requests yet. Create your first request to get started.</div>'; return; }
+            list.innerHTML = recent.map(r => {
+                const f = UPSI_FACILITIES.find(f=>f.name===r.facilityName);
+                const facName = r.facilityName.replace(/^\[[^\]]+\]\s*/, '').replace(/\s+\([^)]+\)$/, '');
+                return `<div class="recent-item"><div class="recent-icon"><svg class="icon" width="20" height="20"><use href="#icon-building"/></svg></div><div class="recent-main"><strong>${escapeHTML(facName)}</strong><small>#BK-${r.id} · ${escapeHTML(r.bookingDate)}${currentUser.role === 'Administrator' ? ' · '+escapeHTML(r.requesterName) : ''}</small></div>${renderStatusBadge(r.status)}<button class="recent-action" title="View booking #BK-${r.id}" aria-label="View booking #BK-${r.id}" onclick="openRecordModal(${r.id})"><svg class="icon" width="15" height="15"><use href="#icon-chevron"/></svg></button></div>`;
+            }).join('');
+        }
+
+        function refreshViews() {
+            if (!currentUser) return;
+            const all = getRecords();
+            if (currentUser.role === 'Administrator') {
+                document.getElementById('navTabBookingsCount').textContent = all.filter(r=>r.status === 'Pending').length;
+                renderAdminTable();
+            } else {
+                const mine = all.filter(r => r.userId === currentUser.id);
+                document.getElementById('navTabBookingsCount').textContent = mine.length;
+                renderUserTable();
+            }
+            renderDashboard();
+            if(activeTab==='CALENDAR') renderCalendar();
+            refreshBookingAvailability();
+        }
+
+        function renderStatusBadge(status) {
+            if (status === 'Approved') {
+                return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 mr-1.5"></span>Approved
+                </span>`;
+            }
+            if (status === 'Rejected') {
+                return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-rose-50 text-rose-800 border border-rose-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-600 mr-1.5"></span>Rejected
+                </span>`;
+            }
+            return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5"></span>Pending
+            </span>`;
+        }
+
+        function updateFacilityHelper() {
+            const val = document.getElementById('fFacility').value;
+            const hint = document.getElementById('facilitySpecHint');
+            const found = UPSI_FACILITIES.find(item => item.name === val);
+            if (found) {
+                hint.textContent = `${found.code} • ${found.campus} • Capacity: ${found.capacity}`;
+            } else {
+                hint.textContent = 'Select a UPSI facility to view campus location and capacity.';
+            }
+            refreshBookingAvailability();
+        }
+
+        function updateCharCount() {
+            const len = document.getElementById('fPurpose').value.length;
+            document.getElementById('charCounter').textContent = `${len} / 200`;
+        }
+
+        // --- FR2 (CREATE) & FR4 (UPDATE PENDING) ---
+        function handleUserFormSubmit(e) {
+            e.preventDefault();
+            if (!currentUser || currentUser.role !== 'User') return;
+
+            const editId = document.getElementById('editRecordId').value;
+            const facilityName = document.getElementById('fFacility').value;
+            const bookingDate = document.getElementById('fDate').value;
+            const bookingTime = document.getElementById('fTime').value;
+            const purpose = document.getElementById('fPurpose').value.trim();
+
+            const records = getRecords();
+            const range = parseSlotRange(bookingTime);
+            if (!facilityName || !bookingDate || !range || !purpose) {showToast('Please complete all booking fields.','error'); return;}
+            if(bookingDate < localDateISO(new Date())) {showToast('Bookings must be for today or a future date.','error');return;}
+            const slotState = getSlotState(facilityName,bookingDate,range.start,range.end,editId||null,records);
+            if(slotState.status!=='Available') {showToast(slotState.status==='Booked'?'This room has an approved booking overlapping your time.':'This room has a pending request overlapping your time. Choose another slot.','error');refreshBookingAvailability();return;}
+
+            if (editId) {
+                const idx = records.findIndex(r => r.id === Number(editId));
+                if (idx === -1) return;
+
+                if (records[idx].userId !== currentUser.id || records[idx].status !== 'Pending') {
+                    showToast('Rule 7 Violation: Processed records are locked and cannot be edited.', 'error');
+                    return;
+                }
+
+                records[idx].facilityName = facilityName;
+                records[idx].bookingDate = bookingDate;
+                records[idx].bookingTime = bookingTime;
+                records[idx].purpose = purpose;
+
+                saveRecords(records);
+                resetUserForm();
+                refreshViews();
+                showToast(`Pending booking #BK-${editId} updated successfully (FR4).`, 'success');
+            } else {
+                const nextId = records.length > 0 ? Math.max(...records.map(r => r.id)) + 1 : 4101;
+                const now = new Date();
+                const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+                records.unshift({
+                    id: nextId,
+                    userId: currentUser.id,
+                    requesterName: currentUser.fullName,
+                    facilityName,
+                    bookingDate,
+                    bookingTime,
+                    purpose,
+                    status: 'Pending',
+                    createdAt: timestamp
+                });
+
+                saveRecords(records);
+                resetUserForm();
+                refreshViews();
+                showToast(`Booking #BK-${nextId} created with initial status Pending (FR2 & Rule 5).`, 'success');
+                openRecordModal(nextId);
+            }
+        }
+
+        function populateEditForm(id) {
+            if (activeTab !== 'BOOKINGS') switchTab('BOOKINGS');
+            const records = getRecords();
+            const rec = records.find(r => r.id === id);
+            if (!rec) return;
+
+            if (rec.userId !== currentUser.id || rec.status !== 'Pending') {
+                showToast('Rule 7 Guard: Only your own Pending records can be edited.', 'error');
+                return;
+            }
+
+            document.getElementById('fFacultyFilter').value = 'ALL';
+            populateFacilityOptions(rec.facilityName);
+
+            document.getElementById('editRecordId').value = rec.id;
+            document.getElementById('fFacility').value = rec.facilityName;
+            document.getElementById('fDate').value = rec.bookingDate;
+            document.getElementById('fTime').value = rec.bookingTime;
+            document.getElementById('fPurpose').value = rec.purpose;
+            updateFacilityHelper();
+            updateCharCount();
+
+            document.getElementById('userFormTitle').textContent = `Update Booking #BK-${rec.id}`;
+            document.getElementById('userFormSubtitle').textContent = 'Editing unprocessed Pending booking record.';
+            document.getElementById('userFormBadge').textContent = 'FR4 • EDIT';
+            document.getElementById('userSubmitBtn').textContent = 'Save Changes (FR4)';
+            document.getElementById('userCancelEditBtn').classList.remove('hidden');
+        }
+
+        function resetUserForm() {
+            const form = document.getElementById('userBookingForm');
+            if (form) form.reset();
+            document.getElementById('editRecordId').value = '';
+            document.getElementById('fFacultyFilter').value = 'ALL';
+            populateFacilityOptions();
+            document.getElementById('userFormTitle').textContent = 'New UPSI Facility Booking';
+            document.getElementById('userFormSubtitle').textContent = 'Every new record starts as Pending (Rule 5).';
+            document.getElementById('userFormBadge').textContent = 'FR2 • ADD';
+            document.getElementById('userSubmitBtn').textContent = 'Submit Booking (FR2)';
+            document.getElementById('userCancelEditBtn').classList.add('hidden');
+            updateFacilityHelper();
+            updateCharCount();
+            refreshBookingAvailability();
+        }
+
+        // --- FR3: DELETE PENDING BOOKING ---
+        function handleDeleteRecord(id) {
+            let records = getRecords();
+            const rec = records.find(r => r.id === id);
+            if (!rec) return;
+
+            if (rec.userId !== currentUser.id || rec.status !== 'Pending') {
+                showToast('Rule 7 Guard: Processed records cannot be deleted.', 'error');
+                return;
+            }
+
+            if (!confirm(`Confirm deletion of Pending booking #BK-${id} (${rec.facilityName})?`)) return;
+
+            records = records.filter(r => r.id !== id);
+            saveRecords(records);
+            if (Number(document.getElementById('editRecordId').value) === id) {
+                resetUserForm();
+            }
+            refreshViews();
+            showToast(`Pending booking #BK-${id} deleted (FR3).`, 'neutral');
+        }
+
+        function renderUserTable() {
+            const tbody = document.getElementById('userRecordsTbody');
+            const mine = getRecords().filter(r => r.userId === currentUser.id);
+
+            document.getElementById('uStatTotal').textContent = mine.length;
+            document.getElementById('uStatPending').textContent = mine.filter(r => r.status === 'Pending').length;
+            document.getElementById('uStatApproved').textContent = mine.filter(r => r.status === 'Approved').length;
+            document.getElementById('uStatRejected').textContent = mine.filter(r => r.status === 'Rejected').length;
+
+            const q = (document.getElementById('userSearchInput').value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('userStatusFilter').value;
+
+            const filtered = mine.filter(r => {
+                const matchStatus = statusFilter === 'ALL' || r.status === statusFilter;
+                const matchQuery = !q ||
+                    `#bk-${r.id}`.includes(q) ||
+                    r.facilityName.toLowerCase().includes(q) ||
+                    r.purpose.toLowerCase().includes(q) ||
+                    r.bookingDate.includes(q);
+                return matchStatus && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">No UPSI booking records match your filter criteria.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => {
+                const isPending = r.status === 'Pending';
+                const actions = isPending
+                    ? `<div class="inline-flex items-center space-x-1.5">
+                        <button type="button" onclick="openRecordModal(${r.id})" class="px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded transition-colors whitespace-nowrap">Slip</button>
+                        <button type="button" onclick="populateEditForm(${r.id})" class="px-2.5 py-1 text-xs font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded transition-colors whitespace-nowrap">Edit</button>
+                        <button type="button" onclick="handleDeleteRecord(${r.id})" class="px-2.5 py-1 text-xs font-medium text-rose-700 bg-white border border-rose-200 hover:bg-rose-50 rounded transition-colors whitespace-nowrap">Delete</button>
+                       </div>`
+                    : `<div class="inline-flex items-center space-x-2">
+                        <button type="button" onclick="openRecordModal(${r.id})" class="px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded transition-colors whitespace-nowrap">Slip</button>
+                        <span class="text-[11px] font-mono-code text-slate-400 uppercase">Locked</span>
+                       </div>`;
+
+                return `<tr class="hover:bg-slate-50/70 transition-colors">
+                    <td class="py-3.5 px-4 font-mono-code text-xs font-semibold text-slate-700">#BK-${r.id}</td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-semibold text-slate-900 text-xs sm:text-sm">${escapeHTML(r.facilityName)}</div>
+                        <div class="text-xs text-slate-500 mt-0.5 line-clamp-1">${escapeHTML(r.purpose)}</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs font-mono-code">
+                        <div class="font-medium text-slate-900">${r.bookingDate}</div>
+                        <div class="text-slate-500 text-[11px]">${r.bookingTime}</div>
+                    </td>
+                    <td class="py-3.5 px-4">${renderStatusBadge(r.status)}</td>
+                    <td class="py-3.5 px-4 text-right">${actions}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        // --- FR5: ADMINISTRATOR APPROVE / REJECT ---
+        function processAdminDecision(id, decision) {
+            if (!currentUser || currentUser.role !== 'Administrator') return;
+
+            const records = getRecords();
+            const idx = records.findIndex(r => r.id === id);
+            if (idx === -1) return;
+
+            if (records[idx].status !== 'Pending') {
+                showToast('Rule 7 Violation: Record has already been processed and is permanently locked.', 'error');
+                return;
+            }
+
+            if(decision==='Approved') {
+                const booking=records[idx];
+                const range=parseSlotRange(booking.bookingTime);
+                if(range && getSlotState(booking.facilityName,booking.bookingDate,range.start,range.end,booking.id,records).status==='Booked') {
+                    showToast('Approval blocked: an approved booking already occupies an overlapping time slot.','error');
+                    return;
+                }
+            }
+            records[idx].status = decision;
+            saveRecords(records);
+            refreshViews();
+            showToast(`Booking #BK-${id} marked as ${decision} (FR5). Record is now locked (Rule 7).`, 'success');
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminRecordsTbody');
+            const all = getRecords();
+
+            document.getElementById('aStatTotal').textContent = all.length;
+            document.getElementById('aStatPending').textContent = all.filter(r => r.status === 'Pending').length;
+            document.getElementById('aStatApproved').textContent = all.filter(r => r.status === 'Approved').length;
+            document.getElementById('aStatRejected').textContent = all.filter(r => r.status === 'Rejected').length;
+
+            const q = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
+            const facFilter = document.getElementById('adminFacultyFilter').value;
+            const statusFilter = document.getElementById('adminStatusFilter').value;
+
+            const filtered = all.filter(r => {
+                const matchFac = facFilter === 'ALL' || r.facilityName.startsWith(facFilter);
+                const matchStatus = statusFilter === 'ALL' || r.status === statusFilter;
+                const matchQuery = !q ||
+                    `#bk-${r.id}`.includes(q) ||
+                    r.requesterName.toLowerCase().includes(q) ||
+                    r.facilityName.toLowerCase().includes(q) ||
+                    r.purpose.toLowerCase().includes(q);
+                return matchFac && matchStatus && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-xs text-slate-400">No UPSI facility booking requests match the selected filter criteria.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => {
+                const isPending = r.status === 'Pending';
+                const controls = isPending
+                    ? `<div class="inline-flex items-center space-x-1.5">
+                        <button type="button" onclick="openRecordModal(${r.id})" class="px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded transition-colors whitespace-nowrap">Slip</button>
+                        <button type="button" onclick="processAdminDecision(${r.id}, 'Approved')" class="px-2.5 py-1 text-xs font-medium text-white bg-emerald-700 hover:bg-emerald-800 rounded transition-colors whitespace-nowrap">Approve</button>
+                        <button type="button" onclick="processAdminDecision(${r.id}, 'Rejected')" class="px-2.5 py-1 text-xs font-medium text-rose-700 bg-white border border-rose-300 hover:bg-rose-50 rounded transition-colors whitespace-nowrap">Reject</button>
+                       </div>`
+                    : `<div class="inline-flex items-center space-x-2">
+                        <button type="button" onclick="openRecordModal(${r.id})" class="px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded transition-colors whitespace-nowrap">Slip</button>
+                        <span class="text-[11px] font-mono-code text-slate-400 uppercase">Finalised</span>
+                       </div>`;
+
+                return `<tr class="hover:bg-slate-50/70 transition-colors">
+                    <td class="py-3.5 px-4 font-mono-code text-xs font-semibold text-slate-700">#BK-${r.id}</td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-medium text-slate-900 text-xs">${escapeHTML(r.requesterName)}</div>
+                        <div class="text-[11px] text-slate-400 font-mono-code">Filed: ${r.createdAt || '2026-11-01'}</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-semibold text-slate-900 text-xs sm:text-sm">${escapeHTML(r.facilityName)}</div>
+                        <div class="text-xs text-slate-500 mt-0.5">${escapeHTML(r.purpose)}</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs font-mono-code">
+                        <div class="font-medium text-slate-900">${r.bookingDate}</div>
+                        <div class="text-slate-500 text-[11px]">${r.bookingTime}</div>
+                    </td>
+                    <td class="py-3.5 px-4">${renderStatusBadge(r.status)}</td>
+                    <td class="py-3.5 px-4 text-right">${controls}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function renderCatalogGrid() {
+            const grid = document.getElementById('facilityCatalogGrid');
+            if (!grid) return;
+            grid.innerHTML = UPSI_FACILITIES.map(f => `
+                <article class="catalog-card"><div>
+                    <div class="catalog-tag">${escapeHTML(f.code)} · ${escapeHTML(f.facultyCode)}</div>
+                    <h3>${escapeHTML(f.name.replace(/^\[[^\]]+\]\s*/,''))}</h3>
+                    <p>${escapeHTML(f.equipment)}</p>
+                </div><div class="catalog-card-bottom"><span>${escapeHTML(f.campus)}</span><strong>${escapeHTML(f.capacity)}</strong></div></article>
+            `).join('');
+        }
+
+        let currentModalRecord = null;
+
+        function populatePrintSlip(rec) {
+            if (!rec) return;
+
+            const user = AUTHORISED_USERS.find(u => u.id === rec.userId || u.fullName.toLowerCase() === rec.requesterName.toLowerCase()) || {
+                fullName: rec.requesterName,
+                dept: 'Fakulti Pembangunan Manusia (FPM)',
+                role: 'User'
+            };
+
+            const fac = UPSI_FACILITIES.find(f => f.name === rec.facilityName) || {
+                facultyCode: 'UPSI',
+                facultyFull: 'Universiti Pendidikan Sultan Idris',
+                code: 'UPSI-FAC',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '30-40 Seats',
+                equipment: 'Standard Teaching & Observation Equipment'
+            };
+
+            const secHash = `UPSI-FFBS-2026-BK${rec.id}-${(rec.id * 187 + 41).toString(16).toUpperCase()}`;
+            const now = new Date();
+            const nowStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+            const printRefId = document.getElementById('printRefId');
+            if (printRefId) printRefId.textContent = `#BK-${rec.id}`;
+
+            const printTimestamp = document.getElementById('printTimestamp');
+            if (printTimestamp) printTimestamp.textContent = nowStr;
+
+            const printStatusBadge = document.getElementById('printStatusBadge');
+            if (printStatusBadge) {
+                if (rec.status === 'Approved') {
+                    printStatusBadge.innerHTML = `<span class="inline-block px-3 py-1 bg-emerald-50 text-emerald-800 border-2 border-emerald-600 rounded font-mono-code font-bold text-xs uppercase tracking-wider">APPROVED / DILULUSKAN</span>`;
+                } else if (rec.status === 'Rejected') {
+                    printStatusBadge.innerHTML = `<span class="inline-block px-3 py-1 bg-rose-50 text-rose-800 border-2 border-rose-600 rounded font-mono-code font-bold text-xs uppercase tracking-wider">REJECTED / DITOLAK</span>`;
+                } else {
+                    printStatusBadge.innerHTML = `<span class="inline-block px-3 py-1 bg-amber-50 text-amber-800 border-2 border-amber-600 rounded font-mono-code font-bold text-xs uppercase tracking-wider">PENDING APPROVAL</span>`;
+                }
+            }
+
+            const printSecHash = document.getElementById('printSecHash');
+            if (printSecHash) printSecHash.textContent = secHash;
+
+            const printBarcodeText = document.getElementById('printBarcodeText');
+            if (printBarcodeText) printBarcodeText.textContent = `*BK-${rec.id}*`;
+
+            const printRequesterName = document.getElementById('printRequesterName');
+            if (printRequesterName) printRequesterName.textContent = rec.requesterName;
+
+            const printRequesterDept = document.getElementById('printRequesterDept');
+            if (printRequesterDept) printRequesterDept.textContent = user.dept;
+
+            const printRequesterRole = document.getElementById('printRequesterRole');
+            if (printRequesterRole) printRequesterRole.textContent = `${user.role} (Academic Member)`;
+
+            const printSubmissionTime = document.getElementById('printSubmissionTime');
+            if (printSubmissionTime) printSubmissionTime.textContent = rec.createdAt || '2026-11-01 16:20';
+
+            const printFacilityName = document.getElementById('printFacilityName');
+            if (printFacilityName) printFacilityName.textContent = rec.facilityName;
+
+            const printFacilityLoc = document.getElementById('printFacilityLoc');
+            if (printFacilityLoc) printFacilityLoc.textContent = `Kod: ${fac.code} • ${fac.campus}`;
+
+            const printFacilitySpecs = document.getElementById('printFacilitySpecs');
+            if (printFacilitySpecs) printFacilitySpecs.textContent = `Kapasiti: ${fac.capacity} | Kelengkapan: ${fac.equipment}`;
+
+            const printBookingDate = document.getElementById('printBookingDate');
+            if (printBookingDate) printBookingDate.textContent = rec.bookingDate;
+
+            const printBookingTime = document.getElementById('printBookingTime');
+            if (printBookingTime) printBookingTime.textContent = rec.bookingTime;
+
+            const printLockState = document.getElementById('printLockState');
+            if (printLockState) {
+                printLockState.textContent = rec.status === 'Pending'
+                    ? 'UNLOCKED (Pending Admin Approval — Requisition can be updated or retracted)'
+                    : `PERMANENTLY LOCKED (Rule 7 Policy — Decision finalized as ${rec.status})`;
+            }
+
+            const printPurpose = document.getElementById('printPurpose');
+            if (printPurpose) printPurpose.textContent = rec.purpose;
+
+            const printSigRequester = document.getElementById('printSigRequester');
+            if (printSigRequester) printSigRequester.textContent = `${rec.requesterName} (${rec.bookingDate})`;
+
+            const printDecisionStamp = document.getElementById('printDecisionStamp');
+            if (printDecisionStamp) {
+                if (rec.status === 'Approved') {
+                    printDecisionStamp.textContent = 'DILULUSKAN (OFFICIALLY APPROVED)';
+                    printDecisionStamp.className = 'inline-block mt-0.5 font-bold font-mono-code text-[10px] text-emerald-700';
+                } else if (rec.status === 'Rejected') {
+                    printDecisionStamp.textContent = 'TIDAK DILULUSKAN (REJECTED)';
+                    printDecisionStamp.className = 'inline-block mt-0.5 font-bold font-mono-code text-[10px] text-rose-700';
+                } else {
+                    printDecisionStamp.textContent = 'DALAM TINDAKAN (PENDING REVIEW)';
+                    printDecisionStamp.className = 'inline-block mt-0.5 font-bold font-mono-code text-[10px] text-amber-700';
+                }
+            }
+        }
+
+        function openRecordModal(id) {
+            const rec = getRecords().find(r => r.id === id);
+            if (!rec) return;
+            currentModalRecord = rec;
+
+            const user = AUTHORISED_USERS.find(u => u.id === rec.userId || u.fullName.toLowerCase() === rec.requesterName.toLowerCase()) || {
+                fullName: rec.requesterName,
+                dept: 'Fakulti Pembangunan Manusia (FPM)',
+                role: 'User'
+            };
+
+            const fac = UPSI_FACILITIES.find(f => f.name === rec.facilityName) || {
+                facultyCode: 'UPSI',
+                facultyFull: 'Universiti Pendidikan Sultan Idris',
+                code: 'UPSI-FAC',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '30 Seats',
+                equipment: 'Standard Teaching Equipment'
+            };
+
+            const secHash = `UPSI-FFBS-2026-BK${rec.id}-${(rec.id * 187 + 41).toString(16).toUpperCase()}`;
+
+            document.getElementById('modalRefId').textContent = `#BK-${rec.id}`;
+            document.getElementById('modalFacCode').textContent = fac.code;
+            document.getElementById('modalStatusBadge').innerHTML = renderStatusBadge(rec.status);
+            document.getElementById('modalRequester').textContent = rec.requesterName;
+            document.getElementById('modalDept').textContent = user.dept;
+            document.getElementById('modalCreated').textContent = rec.createdAt || '2026-11-01 09:00';
+            document.getElementById('modalFacility').textContent = rec.facilityName;
+            document.getElementById('modalCampus').textContent = fac.campus;
+            document.getElementById('modalCapacity').textContent = `Kapasiti: ${fac.capacity}`;
+            document.getElementById('modalEquipment').textContent = `Equipped: ${fac.equipment}`;
+            document.getElementById('modalDate').textContent = rec.bookingDate;
+            document.getElementById('modalTime').textContent = rec.bookingTime;
+            document.getElementById('modalPurpose').textContent = rec.purpose;
+            document.getElementById('modalLockState').textContent =
+                rec.status === 'Pending'
+                    ? 'UNLOCKED (Pending Admin Approval — Editable by Requester)'
+                    : `PERMANENTLY LOCKED (Rule 7 — Decision Finalised as ${rec.status})`;
+            document.getElementById('modalHash').textContent = secHash;
+
+            populatePrintSlip(rec);
+
+            document.getElementById('recordModal').classList.remove('hidden');
+        }
+
+        function generateReceiptHTML(rec) {
+            const user = AUTHORISED_USERS.find(u => u.id === rec.userId || u.fullName.toLowerCase() === rec.requesterName.toLowerCase()) || {
+                fullName: rec.requesterName,
+                dept: 'Fakulti Pembangunan Manusia (FPM)',
+                role: 'User'
+            };
+
+            const fac = UPSI_FACILITIES.find(f => f.name === rec.facilityName) || {
+                facultyCode: 'UPSI',
+                facultyFull: 'Universiti Pendidikan Sultan Idris',
+                code: 'UPSI-FAC',
+                campus: 'Kampus Sultan Azlan Shah (Proton City)',
+                capacity: '30-40 Seats',
+                equipment: 'PTZ Observation Cameras, Audio Console, Smartboard'
+            };
+
+            const secHash = `UPSI-FFBS-2026-BK${rec.id}-${(rec.id * 187 + 41).toString(16).toUpperCase()}`;
+            const now = new Date();
+            const nowStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+            const statusColor = rec.status === 'Approved' ? '#047857' : (rec.status === 'Rejected' ? '#b91c1c' : '#b45309');
+            const statusBg = rec.status === 'Approved' ? '#ecfdf5' : (rec.status === 'Rejected' ? '#fef2f2' : '#fffbeb');
+            const statusBorder = rec.status === 'Approved' ? '#059669' : (rec.status === 'Rejected' ? '#dc2626' : '#d97706');
+            const statusText = rec.status === 'Approved' ? 'DILULUSKAN (OFFICIALLY APPROVED)' : (rec.status === 'Rejected' ? 'DITOLAK (REQUISITION REJECTED)' : 'DALAM TINDAKAN (PENDING APPROVAL)');
+
+            return `<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>UPSI Slip Tempahan & Resit Rasmi - #BK-${rec.id}</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0f172a; background: #ffffff; padding: 20px; font-size: 11px; line-height: 1.4; }
+    .slip-container { max-width: 820px; margin: 0 auto; border: 2px solid #0f172a; padding: 24px; background: #ffffff; }
+    .header-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; border-bottom: 2px solid #0f172a; padding-bottom: 12px; }
+    .header-table td { vertical-align: middle; }
+    .upsi-logo { width: 55px; height: 55px; background: #0f172a; color: #f59e0b; border-radius: 6px; font-family: monospace; font-weight: bold; font-size: 16px; text-align: center; line-height: 55px; display: inline-block; }
+    .title-area { padding-left: 14px; }
+    .title-area h1 { font-size: 16px; font-weight: 800; color: #0f172a; text-transform: uppercase; margin-bottom: 2px; }
+    .title-area p { font-size: 10px; color: #475569; }
+    .ref-box { text-align: right; }
+    .ref-badge { border: 1.5px solid #0f172a; background: #f8fafc; padding: 4px 10px; display: inline-block; text-align: right; }
+    .ref-badge span { display: block; font-family: monospace; font-size: 9px; color: #64748b; }
+    .ref-badge strong { font-family: monospace; font-size: 14px; color: #0f172a; }
+    
+    .status-banner { margin: 12px 0; padding: 8px 12px; background: ${statusBg}; border: 1.5px solid ${statusBorder}; display: flex; justify-content: space-between; align-items: center; border-radius: 4px; }
+    .status-title { font-weight: bold; font-size: 12px; text-transform: uppercase; }
+    .status-stamp { font-family: monospace; font-weight: bold; font-size: 12px; padding: 3px 8px; border: 1.5px solid ${statusBorder}; color: ${statusColor}; background: #fff; border-radius: 3px; }
+
+    .sec-hash-box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 12px; margin-bottom: 12px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .hash-text { font-family: monospace; font-size: 9.5px; color: #334155; }
+    
+    .section-title { background: #0f172a; color: #ffffff; font-weight: bold; font-size: 10px; padding: 4px 8px; text-transform: uppercase; font-family: monospace; margin-top: 10px; }
+    .data-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10.5px; }
+    .data-table th, .data-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+    .data-table th { background: #f8fafc; color: #475569; width: 25%; font-weight: 600; }
+    .data-table td { color: #0f172a; }
+    
+    .purpose-box { border: 1px solid #cbd5e1; border-top: none; padding: 10px; background: #f8fafc; font-size: 11px; margin-bottom: 12px; line-height: 1.5; color: #1e293b; }
+    
+    .signatures-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #cbd5e1; border-top: none; margin-bottom: 12px; }
+    .sig-col { padding: 8px; border-right: 1px solid #cbd5e1; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; }
+    .sig-col:last-child { border-right: none; }
+    .sig-head { font-weight: bold; font-size: 10px; text-transform: uppercase; color: #0f172a; }
+    .sig-sub { font-size: 8.5px; color: #64748b; }
+    .sig-line { border-bottom: 1px dashed #64748b; margin-top: 28px; margin-bottom: 4px; padding-bottom: 2px; font-weight: 500; font-size: 9.5px; }
+    
+    .terms-box { border: 1px solid #cbd5e1; background: #f8fafc; padding: 8px 10px; font-size: 9px; color: #475569; margin-bottom: 10px; border-radius: 3px; }
+    .terms-box strong { color: #0f172a; text-transform: uppercase; display: block; margin-bottom: 3px; font-size: 9px; }
+    .terms-box ol { padding-left: 14px; line-height: 1.4; }
+    
+    .footer-bar { border-top: 1px solid #cbd5e1; padding-top: 6px; display: flex; justify-content: space-between; font-size: 8.5px; font-family: monospace; color: #94a3b8; }
+    
+    @media print {
+        body { padding: 0 !important; background: #fff !important; }
+        .slip-container { border: 1.5px solid #000; padding: 16px; max-width: 100% !important; width: 100% !important; margin: 0 !important; }
+        .no-print-btn { display: none !important; }
+    }
+</style>
+</head>
+<body>
+<div style="text-align: center; margin-bottom: 14px;" class="no-print-btn">
+    <button onclick="window.print()" style="background: #0f172a; color: white; border: none; padding: 9px 20px; font-size: 13px; font-weight: bold; border-radius: 5px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.2);">Cetak Dokumen Resit Ini (Print Receipt)</button>
+</div>
+
+<div class="slip-container">
+    <table class="header-table">
+        <tr>
+            <td style="width: 60px;">
+                <div class="upsi-logo">UPSI</div>
+            </td>
+            <td class="title-area">
+                <h1>Universiti Pendidikan Sultan Idris</h1>
+                <p>Pusat Pengurusan Akademik &amp; Fasiliti Makmal (Academic Resource &amp; Facility Management)</p>
+                <p>Kampus Sultan Azlan Shah &amp; Kampus Sultan Abdul Jalil Shah, 35900 Tanjong Malim, Perak</p>
+            </td>
+            <td class="ref-box">
+                <div class="ref-badge">
+                    <span>NO. RUJUKAN TEMPAHAN</span>
+                    <strong>#BK-${rec.id}</strong>
+                </div>
+                <div style="font-size: 8.5px; color: #64748b; margin-top: 3px; font-family: monospace;">Tarikh Cetak: ${nowStr}</div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="status-banner">
+        <div>
+            <div class="status-title">SLIP TEMPAHAN &amp; RESIT RASMI FASILITI UPSI</div>
+            <div style="font-size: 9px; color: #64748b; font-family: monospace;">OFFICIAL FACILITY REQUISITION &amp; ACCESS PERMIT RECEIPT</div>
+        </div>
+        <div class="status-stamp">${statusText}</div>
+    </div>
+
+    <div class="sec-hash-box">
+        <div>
+            <div style="font-size: 8.5px; text-transform: uppercase; color: #64748b; font-family: monospace;">Pengesahan Keselamatan Sistem (Security Hash)</div>
+            <div class="hash-text"><strong>${secHash}</strong> • DES3083 RAD Framework Group 5</div>
+        </div>
+        <div style="text-align: right; font-family: monospace; font-size: 9px; color: #475569;">
+            KOD PENGESAHAN: *BK${rec.id}*
+        </div>
+    </div>
+
+    <div class="section-title">1. MAKLUMAT PEMOHON / APPLICANT INFORMATION</div>
+    <table class="data-table">
+        <tr>
+            <th>Nama Penuh Pemohon</th>
+            <td><strong>${rec.requesterName}</strong></td>
+            <th>Fakulti / Jabatan / PTj</th>
+            <td>${user.dept}</td>
+        </tr>
+        <tr>
+            <th>Kategori Pengguna</th>
+            <td>${user.role} (Academic Member)</td>
+            <th>Tarikh &amp; Masa Dihantar</th>
+            <td><code style="font-family: monospace;">${rec.createdAt || '2026-11-01 16:20'}</code></td>
+        </tr>
+    </table>
+
+    <div class="section-title">2. BUTIRAN FASILITI &amp; JADUAL TEMPAHAN / FACILITY &amp; RESERVATION</div>
+    <table class="data-table">
+        <tr>
+            <th>Nama Fasiliti / Makmal</th>
+            <td colspan="3"><strong>${rec.facilityName}</strong></td>
+        </tr>
+        <tr>
+            <th>Kod Fasiliti &amp; Kampus</th>
+            <td colspan="3">Kod: <strong>${fac.code}</strong> &bull; ${fac.campus}</td>
+        </tr>
+        <tr>
+            <th>Kapasiti &amp; Kelengkapan</th>
+            <td colspan="3">Kapasiti: <strong>${fac.capacity}</strong> &bull; Kelengkapan: ${fac.equipment}</td>
+        </tr>
+        <tr>
+            <th>Tarikh Penggunaan</th>
+            <td><strong style="font-family: monospace; font-size: 11px;">${rec.bookingDate}</strong></td>
+            <th>Sesi &amp; Slot Masa</th>
+            <td><strong style="font-family: monospace; font-size: 11px;">${rec.bookingTime}</strong></td>
+        </tr>
+        <tr>
+            <th>Status Aliran Kerja (Rule 7)</th>
+            <td colspan="3" style="font-family: monospace; font-size: 9.5px;">${rec.status === 'Pending' ? 'UNLOCKED (Pending Admin Approval — Boleh dikemaskini oleh pemohon)' : 'PERMANENTLY LOCKED (Keputusan muktamad pentadbir — Rekod dikunci)'}</td>
+        </tr>
+    </table>
+
+    <div class="section-title">3. TUJUAN RASMI TEMPAHAN / OFFICIAL PURPOSE &amp; JUSTIFICATION</div>
+    <div class="purpose-box">
+        <strong>Tujuan / Objektif Penggunaan:</strong><br>
+        ${rec.purpose}
+    </div>
+
+    <div class="section-title">4. RUANGAN PENGESAHAN, SERAHAN KUNCI &amp; KELULUSAN / ENDORSEMENTS</div>
+    <div class="signatures-grid">
+        <div class="sig-col">
+            <div>
+                <div class="sig-head">1. Perakuan Pemohon</div>
+                <div class="sig-sub">Applicant Acknowledgment</div>
+            </div>
+            <div>
+                <div class="sig-line">${rec.requesterName}</div>
+                <div style="font-size: 8px; color: #64748b; display: flex; justify-content: space-between;">
+                    <span>Tandatangan Pemohon</span>
+                    <span>Tarikh: ${rec.bookingDate}</span>
+                </div>
+            </div>
+        </div>
+        <div class="sig-col">
+            <div>
+                <div class="sig-head">2. Pegawai Makmal Bertugas</div>
+                <div class="sig-sub">Duty Laboratory Officer</div>
+                <div style="margin-top: 6px; font-size: 8.5px; color: #475569; font-family: monospace;">
+                    <div>[ &nbsp; ] Serahan Kunci Disahkan</div>
+                    <div>[ &nbsp; ] Pas Akses Dikeluarkan</div>
+                </div>
+            </div>
+            <div>
+                <div class="sig-line">&nbsp;</div>
+                <div style="font-size: 8px; color: #64748b; display: flex; justify-content: space-between;">
+                    <span>Cop &amp; Tandatangan Pegawai</span>
+                    <span>Tarikh</span>
+                </div>
+            </div>
+        </div>
+        <div class="sig-col">
+            <div>
+                <div class="sig-head">3. Kelulusan Pentadbir Fakulti</div>
+                <div class="sig-sub">Faculty Admin / Dean's Office</div>
+                <div style="margin-top: 6px; font-size: 8.5px; font-weight: bold; color: ${statusColor}; font-family: monospace;">
+                    STATUS: ${rec.status.toUpperCase()}
+                </div>
+            </div>
+            <div>
+                <div class="sig-line">&nbsp;</div>
+                <div style="font-size: 8px; color: #64748b; display: flex; justify-content: space-between;">
+                    <span>Cop Kelulusan Rasmi</span>
+                    <span>Tarikh</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="terms-box">
+        <strong>Terma &amp; Peraturan Penggunaan Fasiliti UPSI (SOP):</strong>
+        <ol>
+            <li>Slip ini merupakan resit dan bukti tempahan rasmi fasiliti UPSI. Wajib dikemukakan kepada Pegawai Makmal / Pengawal Keselamatan sebelum memasuki fasiliti.</li>
+            <li>Pengguna bertanggungjawab sepenuhnya ke atas peralatan, kebersihan ruang, dan memastikan semua suis elektrik dimatikan selepas tamat penggunaan.</li>
+            <li>Sebarang pembatalan atau pindaan hanya dibenarkan semasa rekod berstatus 'Pending'. Rekod yang telah diluluskan/ditolak adalah dikunci secara kekal (Rule 7).</li>
+            <li>Kunci dan kad akses fasiliti hendaklah dipulangkan kepada Pejabat Pentadbiran Fasiliti dalam tempoh 15 minit selepas tamat sesi.</li>
+        </ol>
+    </div>
+
+    <div class="footer-bar">
+        <div>UNIVERSITI PENDIDIKAN SULTAN IDRIS (UPSI) &bull; FFBS PORTAL V2.4</div>
+        <div>DOKUMEN DIJANA SECARA ELEKTRONIK &bull; SAH SEBAGAI RESIT RASMI TEMPAHAN</div>
+    </div>
+</div>
+</body>
+</html>`;
+        }
+
+        function openReceiptInNewTab() {
+            const rec = currentModalRecord || (getRecords().length > 0 ? getRecords()[0] : null);
+            if (!rec) {
+                showToast('Tiada rekod tempahan dipilih.', 'error');
+                return;
+            }
+            const htmlContent = generateReceiptHTML(rec);
+            const win = window.open('', '_blank');
+            if (win) {
+                win.document.open();
+                win.document.write(htmlContent);
+                win.document.close();
+            } else {
+                showToast('Sila benarkan tetingkap timbul (pop-up) untuk membuka resit.', 'error');
+            }
+        }
+
+        function printRequisitionSlip() {
+            const rec = currentModalRecord || (getRecords().length > 0 ? getRecords()[0] : null);
+            if (!rec) {
+                showToast('Tiada rekod tempahan dipilih untuk dicetak.', 'error');
+                return;
+            }
+
+            const htmlContent = generateReceiptHTML(rec);
+
+            // Populate background printable slip just in case
+            populatePrintSlip(rec);
+
+            // Primary Method: Clean dedicated print popup window
+            const printWindow = window.open('', '_blank', 'width=850,height=900');
+            if (printWindow) {
+                printWindow.document.open();
+                printWindow.document.write(htmlContent);
+                printWindow.document.close();
+                printWindow.focus();
+                setTimeout(() => {
+                    printWindow.print();
+                }, 350);
+            } else {
+                // Secondary Method: Hidden iframe (bypasses popup blockers completely)
+                let iframe = document.getElementById('receiptPrintIframe');
+                if (!iframe) {
+                    iframe = document.createElement('iframe');
+                    iframe.id = 'receiptPrintIframe';
+                    iframe.style.position = 'fixed';
+                    iframe.style.right = '0';
+                    iframe.style.bottom = '0';
+                    iframe.style.width = '0';
+                    iframe.style.height = '0';
+                    iframe.style.border = '0';
+                    document.body.appendChild(iframe);
+                }
+                const doc = iframe.contentWindow.document;
+                doc.open();
+                doc.write(htmlContent);
+                doc.close();
+                setTimeout(() => {
+                    iframe.contentWindow.focus();
+                    iframe.contentWindow.print();
+                }, 350);
+            }
+        }
+
+        function closeRecordModal() {
+            document.getElementById('recordModal').classList.add('hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeRecordModal();
+        });
+
+        initDB();
+    </script>
+</body>
+</html>
