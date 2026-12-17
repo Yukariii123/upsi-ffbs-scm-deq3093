@@ -434,7 +434,7 @@
 
                                 <!-- Search & Status Filter Bar -->
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <input type="text" id="userSearchInput" oninput="renderUserTable()"
+                                    <input type="text" id="userSearchInput" oninput="debouncedRenderUserTable()"
                                         placeholder="Search faculty, room, purpose..."
                                         class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 w-48">
                                     <select id="userStatusFilter" onchange="renderUserTable()"
@@ -514,7 +514,7 @@
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2">
-                                <input type="text" id="adminSearchInput" oninput="renderAdminTable()"
+                                <input type="text" id="adminSearchInput" oninput="debouncedRenderAdminTable()"
                                     placeholder="Search requester, faculty, room..."
                                     class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 w-52">
                                 <select id="adminFacultyFilter" onchange="renderAdminTable()"
@@ -687,6 +687,13 @@
                 </div>
                 <div class="p-3 bg-slate-50 border border-slate-200 rounded text-[11px] text-slate-500 font-mono-code">
                     Rule 7 State: <span id="modalLockState" class="font-semibold text-slate-800"></span>
+                </div>
+                <div class="p-3 bg-white border border-slate-200 rounded flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] font-semibold text-slate-700 uppercase tracking-wide">Verification QR Code (CR-002)</p>
+                        <p id="modalQrCaption" class="text-[11px] text-slate-500 font-mono-code mt-0.5"></p>
+                    </div>
+                    <img id="modalQrImage" src="" alt="Requisition Slip QR Code" class="w-20 h-20 border border-slate-200 rounded bg-white p-1" />
                 </div>
             </div>
 
@@ -1220,6 +1227,17 @@
             showToast(`Pending booking #BK-${id} deleted (FR3).`, 'neutral');
         }
 
+        function debounce(fn, delay = 250) {
+            let timer;
+            return (...args) => {
+                clearTimeout(timer);
+                timer = setTimeout(() => fn(...args), delay);
+            };
+        }
+
+        const debouncedRenderUserTable = debounce(renderUserTable, 250);
+        const debouncedRenderAdminTable = debounce(renderAdminTable, 250);
+
         function renderUserTable() {
             const tbody = document.getElementById('userRecordsTbody');
             const mine = getRecords().filter(r => r.userId === currentUser.id);
@@ -1394,6 +1412,11 @@
                 rec.status === 'Pending'
                     ? 'UNLOCKED (Pending Admin Approval — Editable by Requester)'
                     : `PERMANENTLY LOCKED (Rule 7 — Decision Finalised as ${rec.status})`;
+
+            const qrPayload = `#BK-${rec.id}|${rec.facilityName}|${rec.status}`;
+            document.getElementById('modalQrCaption').textContent = qrPayload;
+            document.getElementById('modalQrImage').src =
+                `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(qrPayload)}`;
 
             document.getElementById('recordModal').classList.remove('hidden');
         }
